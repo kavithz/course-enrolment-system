@@ -1,11 +1,14 @@
 package com.kavithpalansuriya.course_enrolment_system.model;
 
+// Represents a student and their basic contact details
 public class Student {
+    // These fields identify the student and provide ways to contact them
     private Long studentId;
     private String firstName;
     private String lastName;
     private String email;
 
+    // Creates a student using the supplied details
     public Student(Long studentId, String firstName, String lastName, String email) {
         this.studentId = studentId;
         this.firstName = firstName;
@@ -13,6 +16,7 @@ public class Student {
         this.email = email;
     }
 
+    //Getters and Setters
     public Long getStudentId() {
         return studentId;
     }
