@@ -1,12 +1,15 @@
 package com.kavithpalansuriya.course_enrolment_system.model;
 
+// Represents a course module and its basic details
 public class Module {
+    // These fields describe the module and its enrolment limits and credits
     private Long moduleId;
     private String moduleCode;
     private String moduleName;
     private int capacity;
     private int credits;
 
+    // Creates a module using the supplied details
     public Module(Long moduleId, String moduleCode, String moduleName, int capacity, int credits) {
         this.moduleId = moduleId;
         this.moduleCode = moduleCode;
@@ -15,6 +18,7 @@ public class Module {
         this.credits = credits;
     }
 
+    //Getters and Setters
     public Long getModuleId() {
         return moduleId;
     }
