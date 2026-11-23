@@ -2,7 +2,7 @@ package com.kavithpalansuriya.course_enrolment_system.model;
 
 import java.time.LocalDate;
 
-// Connects a student to a module and records the enrolment details.
+// Connects a student to a module and records the enrolment details
 public class Enrolment {
     // These references connect this enrolment to the existing student and module.
     private Long enrolmentId;
@@ -11,7 +11,7 @@ public class Enrolment {
     private LocalDate enrolmentDate;
     private Status status;
 
-    // Shows whether the student has a place or is waiting for one.
+    // Shows whether the student has a place or is waiting for one
     public enum Status {
         ENROLLED,
         WAITING
