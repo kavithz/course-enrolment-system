@@ -1,12 +1,15 @@
 package com.kavithpalansuriya.course_enrolment_system.model;
 
+// Represents a lecturer and their contact and department details
 public class Lecturer {
+    // These fields identify the lecturer and show how to contact them
     private Long lecturerId;
     private String firstName;
     private String lastName;
     private String email;
     private String department;
 
+    // Creates a lecturer using the supplied details
     public Lecturer(Long lecturerId, String firstName, String lastName, String email, String department) {
         this.lecturerId = lecturerId;
         this.firstName = firstName;
@@ -15,6 +18,7 @@ public class Lecturer {
         this.department = department;
     }
 
+    //Getters and Setters
     public Long getLecturerId() {
         return lecturerId;
     }
