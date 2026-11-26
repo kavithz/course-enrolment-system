@@ -1,12 +1,21 @@
 package com.kavithpalansuriya.course_enrolment_system.model;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
+
 // Represents a course module and its basic details
 public class Module {
     // These fields describe the module and its enrolment limits and credits
+    @NotNull
     private Long moduleId;
+    @NotBlank
     private String moduleCode;
+    @NotBlank
     private String moduleName;
+    @PositiveOrZero
     private int capacity;
+    @PositiveOrZero
     private int credits;
 
     // Creates a module using the supplied details
