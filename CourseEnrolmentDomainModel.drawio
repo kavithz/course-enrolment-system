@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="65bd71144e">
+  <diagram id="course-enrolment-CourseEnrolmentDomainModel" name="Course Enrolment Domain Model">
+    <mxGraphModel dx="3000" dy="2050" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3000" pageHeight="2050" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="diagram_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=28;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;shadow=0" value="Course Enrolment System — Domain Model" vertex="1">
+          <mxGeometry x="50" y="20" width="2900" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_model" parent="1" style="swimlane;startSize=34;horizontal=1;rounded=0;shadow=0;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=16;fontStyle=1;html=1;" value="model" vertex="1">
+          <mxGeometry x="50" y="90" width="2900" height="1880" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Student" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=16;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;Student&lt;/b&gt;&lt;hr/&gt;- studentId: Long {NotNull}&lt;br/&gt;- firstName: String {NotBlank}&lt;br/&gt;- lastName: String {NotBlank}&lt;br/&gt;- email: String {NotBlank, Email}&lt;hr/&gt;+ Student(Long, String, String, String)" vertex="1">
+          <mxGeometry x="180" y="150" width="700" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Module" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=16;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;Module&lt;/b&gt;&lt;hr/&gt;- moduleId: Long {NotNull}&lt;br/&gt;- moduleCode: String {NotBlank}&lt;br/&gt;- moduleName: String {NotBlank}&lt;br/&gt;- capacity: int {PositiveOrZero}&lt;br/&gt;- credits: int {PositiveOrZero}&lt;hr/&gt;+ Module(Long, String, String, int, int)" vertex="1">
+          <mxGeometry x="970" y="150" width="700" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Lecturer" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=16;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;Lecturer&lt;/b&gt;&lt;hr/&gt;- lecturerId: Long {NotNull}&lt;br/&gt;- firstName: String {NotBlank}&lt;br/&gt;- lastName: String {NotBlank}&lt;br/&gt;- email: String {NotBlank, Email}&lt;br/&gt;- department: String {NotBlank}&lt;hr/&gt;+ Lecturer(Long, String, String, String, String)" vertex="1">
+          <mxGeometry x="1790" y="150" width="820" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Enrolment" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=16;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;Enrolment&lt;/b&gt;&lt;hr/&gt;- enrolmentId: Long&lt;br/&gt;- student: Student&lt;br/&gt;- module: Module&lt;br/&gt;- enrolmentDate: LocalDate&lt;br/&gt;- status: Enrolment.Status&lt;hr/&gt;+ Enrolment(Long, Student, Module, LocalDate, Status)&lt;br/&gt;+ getters/setters for fields&lt;hr/&gt;&amp;lt;&amp;lt;enum&amp;gt;&amp;gt; Status { ENROLLED, WAITING }&lt;hr/&gt;&lt;b&gt;&lt;&lt;enumeration&gt;&gt; Enrolment.Status&lt;/b&gt;&lt;br/&gt;ENROLLED&lt;br/&gt;WAITING" vertex="1">
+          <mxGeometry x="180" y="600" width="850" height="440" as="geometry" />
+        </mxCell>
+        <mxCell id="class_EnrolmentHistory" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=16;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;EnrolmentHistory&lt;/b&gt;&lt;hr/&gt;- historyId: Long&lt;br/&gt;- enrolmentId: Long&lt;br/&gt;- studentId: Long&lt;br/&gt;- moduleId: Long&lt;br/&gt;- moduleCode: String&lt;br/&gt;- moduleName: String&lt;br/&gt;- eventType: EventType&lt;br/&gt;- enrolmentStatus: Enrolment.Status&lt;br/&gt;- eventTimestamp: LocalDateTime&lt;hr/&gt;+ EnrolmentHistory(Long, Long, Long, Long, String, String, EventType, Enrolment.Status, LocalDateTime)&lt;br/&gt;+ getters/setters for fields&lt;hr/&gt;&amp;lt;&amp;lt;enum&amp;gt;&amp;gt; EventType { CREATED, DELETED }&lt;hr/&gt;&lt;b&gt;&lt;&lt;enumeration&gt;&gt; EnrolmentHistory.EventType&lt;/b&gt;&lt;br/&gt;CREATED&lt;br/&gt;DELETED" vertex="1">
+          <mxGeometry x="1120" y="600" width="1450" height="440" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Assessment" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=16;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;&amp;lt;&amp;lt;abstract&amp;gt;&amp;gt; Assessment&lt;/b&gt;&lt;hr/&gt;- assessmentId: Long&lt;br/&gt;- title: String&lt;br/&gt;- maximumMarks: int&lt;br/&gt;- weightPercentage: double&lt;hr/&gt;+ Assessment(Long, String, int, double)&lt;br/&gt;+ getAssessmentType(): String {abstract}&lt;br/&gt;+ calculateWeightedMark(double): double {abstract}&lt;br/&gt;# validateWeightedMarkInputs(double): void {final}&lt;br/&gt;+ getters/setters for base fields" vertex="1">
+          <mxGeometry x="1100" y="1160" width="800" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Exam" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=16;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;Exam extends Assessment&lt;/b&gt;&lt;hr/&gt;- examDate: LocalDate&lt;br/&gt;- durationMinutes: int&lt;hr/&gt;+ Exam(Long, String, int, double, LocalDate, int)&lt;br/&gt;+ getAssessmentType(): String {override}&lt;br/&gt;+ calculateWeightedMark(double): double {override}&lt;br/&gt;+ getters/setters for exam fields" vertex="1">
+          <mxGeometry x="180" y="1660" width="780" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Coursework" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=16;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;Coursework extends Assessment&lt;/b&gt;&lt;hr/&gt;- dueDate: LocalDate&lt;br/&gt;- submissionFormat: String&lt;hr/&gt;+ Coursework(Long, String, int, double, LocalDate, String)&lt;br/&gt;+ getAssessmentType(): String {override}&lt;br/&gt;+ calculateWeightedMark(double): double {override}&lt;br/&gt;+ getters/setters for coursework fields" vertex="1">
+          <mxGeometry x="1110" y="1660" width="780" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Presentation" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=16;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;Presentation extends Assessment&lt;/b&gt;&lt;hr/&gt;- presentationDate: LocalDate&lt;br/&gt;- durationMinutes: int&lt;hr/&gt;+ Presentation(Long, String, int, double, LocalDate, int)&lt;br/&gt;+ getAssessmentType(): String {override}&lt;br/&gt;+ calculateWeightedMark(double): double {override}&lt;br/&gt;+ getters/setters for presentation fields" vertex="1">
+          <mxGeometry x="2040" y="1660" width="780" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_enrolment_student" parent="1" source="class_Enrolment" target="class_Student" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;endArrow=none;exitX=0.25;exitY=0;entryX=0.5;entryY=1" edge="1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_enrolment_module" parent="1" source="class_Enrolment" target="class_Module" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;endArrow=none;exitX=0.75;exitY=0;entryX=0.5;entryY=1" edge="1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_exam_assessment" parent="1" source="class_Exam" target="class_Assessment" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;endArrow=block;endFill=0;exitX=0.5;exitY=0;entryX=0.25;entryY=1" edge="1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_coursework_assessment" parent="1" source="class_Coursework" target="class_Assessment" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;endArrow=block;endFill=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1" edge="1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_presentation_assessment" parent="1" source="class_Presentation" target="class_Assessment" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;endArrow=block;endFill=0;exitX=0.5;exitY=0;entryX=0.75;entryY=1" edge="1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
