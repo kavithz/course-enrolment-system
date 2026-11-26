@@ -1,11 +1,20 @@
 package com.kavithpalansuriya.course_enrolment_system.model;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
 // Represents a student and their basic contact details
 public class Student {
     // These fields identify the student and provide ways to contact them
+    @NotNull
     private Long studentId;
+    @NotBlank
     private String firstName;
+    @NotBlank
     private String lastName;
+    @NotBlank
+    @Email
     private String email;
 
     // Creates a student using the supplied details
