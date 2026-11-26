@@ -1,83 +1,89 @@
 # Course Enrolment System
 
-## Project Overview
+**UoW Student ID:** w2149655
 
-The Course Enrolment System is a Spring Boot REST API for managing students, modules, lecturers and student enrolments. It supports searching and summaries for the main records, applies module-capacity rules during enrolment, and keeps an in-memory history of enrolment events.
+A Spring Boot REST API for managing students, modules, lecturers and course enrolments.
 
-## Coursework Domain and Variant
+**Coursework:** 5COSC019C Object Oriented Programming  
+**Domain:** Domain 5 – Course Enrolment  
+**Variant:** Variant B – Waiting List When Full
 
-- **Domain 5 – Course Enrolment**
-- **Variant B – Waiting list when full**
+## 1. Requirements
 
-## Personal Extension
+- Java 21 (configured in `pom.xml`).
+- Maven Wrapper is included. It downloads and uses Maven 3.10.1.
+- Spring Boot 4.2.0.
+- API documentation uses `springdoc-openapi-starter-webmvc-ui` 3.2.1.
 
-The Enrolment History System records a snapshot when an enrolment is created or deleted:
+## 2. Run the Application
 
-- `CREATED` is recorded after an enrolment is successfully saved.
-- `DELETED` is recorded before an existing enrolment is removed.
-
-Retrieve a student's history with `GET /students/{studentId}/enrolment-history`. The endpoint returns the student's history as a JSON array, including an empty array when the student has no events. It returns 404 when the student does not exist.
-
-## Technologies Used
-
-- Java 21
-- Spring Boot 4.2.0 and Spring Web MVC
-- Maven Wrapper using Maven 3.10.1
-- Swagger/OpenAPI annotations 2.2.31
-- JUnit 5, Mockito, AssertJ and Spring MVC test support (test dependency versions are managed by Spring Boot)
-
-## Running the Application
-
-Install a Java 21 JDK, then run these commands from the project root:
+From the project root, run:
 
 ```bash
 ./mvnw spring-boot:run
 ```
 
-Run the test suite with:
+- Application: [http://localhost:8080](http://localhost:8080)
+- Swagger UI: [http://localhost:8080/swagger-ui/index.html](http://localhost:8080/swagger-ui/index.html)
+- OpenAPI documentation: [http://localhost:8080/v3/api-docs](http://localhost:8080/v3/api-docs)
+
+## 3. Run Tests
 
 ```bash
 ./mvnw test
 ```
 
-## API Endpoints
+## 4. Main Features
+
+- Create, retrieve, search, update and delete students, modules and lecturers.
+- Create and retrieve course enrolments, and delete an enrolment.
+- Prevent a student from enrolling more than once in the same module.
+- Check module capacity using the number of enrolments with `ENROLLED` status.
+- Apply Variant B waiting-list behaviour when a module is full.
+- Search student, module and lecturer records, and return summary counts.
+- Record enrolment history when enrolments are created or deleted.
+- Model an assessment hierarchy (`Assessment`, `Exam`, `Coursework` and `Presentation`) with weighted-mark calculations.
+
+## 5. API Endpoints
+
+Search endpoints require a non-blank `name` query parameter.
 
 ### Students
 
 | Method | Path | Description |
 |---|---|---|
-| `POST` | `/students` | Create a student. The request must include a student ID. |
-| `GET` | `/students` | List all students. |
-| `GET` | `/students/search?name={name}` | Search first and last names, without case sensitivity. |
-| `GET` | `/students/summary` | Return the total student count. |
-| `GET` | `/students/{id}` | Find a student by ID. |
-| `GET` | `/students/{studentId}/enrolments` | List a student's current enrolments. |
-| `GET` | `/students/{studentId}/enrolment-history` | List a student's enrolment history. |
-| `PUT` | `/students/{id}` | Update a student; the body ID must match the path ID. |
+| `POST` | `/students` | Create a student. The request body must include a student ID. |
+| `GET` | `/students` | Get all students. |
+| `GET` | `/students/search?name={name}` | Search student first and last names, ignoring case. |
+| `GET` | `/students/summary` | Get the total number of students. |
+| `GET` | `/students/{id}` | Get a student by ID. |
+| `GET` | `/students/{studentId}/enrolments` | Get a student's enrolments. |
+| `GET` | `/students/{studentId}/enrolment-history` | Get a student's enrolment history. |
+| `PUT` | `/students/{id}` | Update a student. The body ID must match the path ID. |
 | `DELETE` | `/students/{id}` | Delete a student. |
 
 ### Modules
 
 | Method | Path | Description |
 |---|---|---|
-| `POST` | `/modules` | Create a module. The request must include a module ID. |
-| `GET` | `/modules` | List all modules. |
-| `GET` | `/modules/search?name={name}` | Search module names and codes, without case sensitivity. |
-| `GET` | `/modules/summary` | Return the total module count. |
-| `GET` | `/modules/{id}` | Find a module by ID. |
-| `PUT` | `/modules/{id}` | Update a module; the body ID must match the path ID. |
+| `POST` | `/modules` | Create a module. The request body must include a module ID. |
+| `GET` | `/modules` | Get all modules. |
+| `GET` | `/modules/search?name={name}` | Search module names and codes, ignoring case. |
+| `GET` | `/modules/summary` | Get the total number of modules. |
+| `GET` | `/modules/{id}` | Get a module by ID. |
+| `PUT` | `/modules/{id}` | Update a module. The body ID must match the path ID. |
 | `DELETE` | `/modules/{id}` | Delete a module. |
 
 ### Lecturers
 
 | Method | Path | Description |
 |---|---|---|
-| `POST` | `/lecturers` | Create a lecturer. The request must include a lecturer ID. |
-| `GET` | `/lecturers` | List all lecturers. |
-| `GET` | `/lecturers/search?name={name}` | Search first names, last names and departments, without case sensitivity. |
-| `GET` | `/lecturers/summary` | Return the total lecturer count. |
-| `GET` | `/lecturers/{id}` | Find a lecturer by ID. |
-| `PUT` | `/lecturers/{id}` | Update a lecturer; the body ID must match the path ID. |
+| `POST` | `/lecturers` | Create a lecturer. The request body must include a lecturer ID. |
+| `GET` | `/lecturers` | Get all lecturers. |
+| `GET` | `/lecturers/search?name={name}` | Search lecturer first names, last names and departments, ignoring case. |
+| `GET` | `/lecturers/summary` | Get the total number of lecturers. |
+| `GET` | `/lecturers/{id}` | Get a lecturer by ID. |
+| `PUT` | `/lecturers/{id}` | Update a lecturer. The body ID must match the path ID. |
 | `DELETE` | `/lecturers/{id}` | Delete a lecturer. |
 
 ### Enrolments
@@ -85,40 +91,42 @@ Run the test suite with:
 | Method | Path | Description |
 |---|---|---|
 | `POST` | `/enrolments/students/{studentId}/modules/{moduleId}` | Enrol a student on a module. |
-| `GET` | `/enrolments` | List all current enrolments. |
-| `GET` | `/enrolments/{id}` | Find an enrolment by ID. |
-| `DELETE` | `/enrolments/{id}` | Delete an enrolment and record its history event. |
+| `GET` | `/enrolments` | Get all current enrolments. |
+| `GET` | `/enrolments/{id}` | Get an enrolment by ID. |
+| `DELETE` | `/enrolments/{id}` | Delete an enrolment and record a history event. |
 
-## Business Rules
+## 6. Enrolment Rules
 
-- A student cannot have more than one enrolment for the same module. This check also applies when the existing enrolment has `WAITING` status.
-- Only enrolments with `ENROLLED` status count toward a module's capacity.
-- The configured default is `enrolment.full-module-rule=waiting-list`. When a module is full, a new enrolment is saved with `WAITING` status.
-- The code also supports a `reject` full-module rule, which rejects a full-module enrolment instead. The rule is selected in `EnrolmentRuleConfiguration`.
-- Enrolment requests for a missing student or module return 404. Duplicate requests return 400.
-- The waiting-list status is recorded on the enrolment; the API does not expose a queue position or automatic promotion process.
+- A student cannot enrol in the same module more than once, including when their existing enrolment has `WAITING` status. A duplicate request returns HTTP 409 Conflict.
+- Only enrolments with `ENROLLED` status count towards a module's capacity. When capacity is reached, the configured full-module rule is used.
+- The `enrolment.full-module-rule` property in `application.properties` is set to `waiting-list`. This creates a `WAITING` enrolment when a module is full. The alternative value `reject` rejects the enrolment with HTTP 409 Conflict.
+- A request for a student or module that does not exist returns HTTP 404 Not Found.
+- Waiting status is stored on the enrolment. The API does not provide a queue position or automatically promote waiting students.
 
-## Project Architecture
+## 7. Personal Extension – Enrolment History
 
-The Java source is under `src/main/java/com/kavithpalansuriya/course_enrolment_system`:
+The enrolment history stores a snapshot of enrolment details and records these event types:
 
-- **`model`** contains the domain objects, including `Student`, `Module`, `Lecturer`, `Enrolment` and `EnrolmentHistory`.
-- **`controller`** maps HTTP requests to service calls and builds HTTP responses.
-- **`service`** contains record operations, search and summary logic, enrolment validation and history handling.
-- **`service/rule`** contains the full-module rule interface and its waiting-list and rejection implementations.
-- **`repository`** defines storage interfaces and their in-memory implementations.
-- **`config`** selects the full-module rule and loads sample data at application startup.
+- `CREATED` when an enrolment is successfully created.
+- `DELETED` before an existing enrolment is deleted.
 
-## Sample Data
+Use `GET /students/{studentId}/enrolment-history` to retrieve a student's history. The endpoint returns an empty list when the student exists but has no history; it returns HTTP 404 if the student does not exist.
 
-At startup, `SampleDataLoader` ensures there are at least five students, five modules, five lecturers and five enrolments. The sample records use fictional names and module details, including students such as Kasun Perera and Nethmi Fernando and modules such as Object Oriented Programming and Database Systems.
+## 8. Project Architecture
 
-## Testing
+The Java source is organised under `src/main/java/com/kavithpalansuriya/course_enrolment_system`:
 
-Tests use JUnit 5, Mockito, AssertJ and Spring's test support. Service and repository tests cover business logic and in-memory behavior. Controller tests use `@WebMvcTest` and MockMvc to check HTTP requests and responses. Configuration and sample-data tests use `@SpringBootTest`.
+- **Model:** Domain classes for students, modules, lecturers, enrolments, history and assessments.
+- **Repository:** Storage interfaces and in-memory implementations.
+- **Service:** Application operations, searching, summaries, enrolment validation and history recording. The `service/rule` package contains the full-module rule and its implementations.
+- **Controller:** REST endpoints that handle HTTP requests and responses.
+- **Config:** Selects the full-module rule and loads sample data at startup.
+- **Exception:** Custom exceptions and a global REST exception handler for error responses.
 
-Run all tests with `./mvnw test`. No test count or result is stated here.
+## 9. Sample Data
 
-## Data Storage
+At startup, `SampleDataLoader` runs as a Spring application runner. It ensures there are at least five students, five modules, five lecturers and five enrolments, adding records only when a category has fewer than five.
 
-The repositories store students, modules, lecturers, enrolments and history in in-memory `HashMap` instances. The data is not written to a database or file. All records, including enrolment history and user-created data, are cleared when the application restarts; the startup sample data is then loaded again.
+## 10. Data Storage
+
+The in-memory repository implementations store students, modules, lecturers, enrolments and enrolment history in Java `HashMap` instances. Data is not persisted to a database or file. All records are cleared when the application restarts, after which the sample data loader runs again.
