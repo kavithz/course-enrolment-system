@@ -1,0 +1,143 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mxfile host="65bd71144e">
+  <diagram id="CourseEnrolmentConfigurationAndExceptions" name="Course Enrolment System - Configuration and Exception Handling">
+    <mxGraphModel dx="2650" dy="1720" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2650" pageHeight="1720" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="diagram_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=26;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;shadow=0" value="Course Enrolment System - Configuration and Exception Handling" vertex="1">
+          <mxGeometry x="30" y="18" width="2590" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_config" parent="1" style="swimlane;startSize=36;horizontal=1;rounded=0;shadow=0;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;fontStyle=1;html=1;" value="config" vertex="1">
+          <mxGeometry x="30" y="100" width="660" height="480" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_service_references" parent="1" style="swimlane;startSize=36;horizontal=1;rounded=0;shadow=0;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;fontStyle=1;html=1;" value="service types used by SampleDataLoader" vertex="1">
+          <mxGeometry x="30" y="610" width="660" height="870" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_rules" parent="1" style="swimlane;startSize=36;horizontal=1;rounded=0;shadow=0;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;fontStyle=1;html=1;" value="service.rule" vertex="1">
+          <mxGeometry x="720" y="100" width="760" height="900" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_exceptions" parent="1" style="swimlane;startSize=36;horizontal=1;rounded=0;shadow=0;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;fontStyle=1;html=1;" value="exception and handled framework types" vertex="1">
+          <mxGeometry x="1500" y="100" width="1130" height="1560" as="geometry" />
+        </mxCell>
+        <mxCell id="class_EnrolmentRuleConfiguration" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;EnrolmentRuleConfiguration&lt;/b&gt;&lt;hr/&gt;+ fullModuleEnrolmentRule(fullModuleRule: String): FullModuleEnrolmentRule&lt;br/&gt;Creates WaitingListWhenFullRule for &amp;quot;waiting-list&amp;quot; or RejectWhenFullRule for &amp;quot;reject&amp;quot;." vertex="1">
+          <mxGeometry x="60" y="160" width="600" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="class_FullModuleEnrolmentRule" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt; FullModuleEnrolmentRule&lt;/b&gt;&lt;hr/&gt;+ getStatusWhenFull(): Enrolment.Status" vertex="1">
+          <mxGeometry x="750" y="160" width="690" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="class_RejectWhenFullRule" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;RejectWhenFullRule&lt;/b&gt;&lt;hr/&gt;+ getStatusWhenFull(): Enrolment.Status&lt;br/&gt;Throws ConflictException when full." vertex="1">
+          <mxGeometry x="750" y="510" width="330" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="class_WaitingListWhenFullRule" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;WaitingListWhenFullRule&lt;/b&gt;&lt;hr/&gt;+ getStatusWhenFull(): Enrolment.Status&lt;br/&gt;Returns Enrolment.Status.WAITING." vertex="1">
+          <mxGeometry x="1100" y="510" width="340" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="class_SampleDataLoader" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;SampleDataLoader&lt;/b&gt;&lt;hr/&gt;- studentService: StudentService&lt;br/&gt;- moduleService: ModuleService&lt;br/&gt;- lecturerService: LecturerService&lt;br/&gt;- enrolmentService: EnrolmentService&lt;hr/&gt;+ run(ApplicationArguments): void" vertex="1">
+          <mxGeometry x="60" y="700" width="600" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="ref_StudentService" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;StudentService&lt;/b&gt;" vertex="1">
+          <mxGeometry x="60" y="1110" width="280" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="ref_ModuleService" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;ModuleService&lt;/b&gt;" vertex="1">
+          <mxGeometry x="360" y="1110" width="280" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="ref_LecturerService" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;LecturerService&lt;/b&gt;" vertex="1">
+          <mxGeometry x="60" y="1280" width="280" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="ref_EnrolmentService" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;EnrolmentService&lt;/b&gt;" vertex="1">
+          <mxGeometry x="360" y="1280" width="280" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="class_RuntimeException" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;&amp;lt;&amp;lt;JDK&amp;gt;&amp;gt; RuntimeException&lt;/b&gt;" vertex="1">
+          <mxGeometry x="1840" y="150" width="600" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="class_BadRequestException" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;BadRequestException&lt;/b&gt;&lt;hr/&gt;+ BadRequestException(message: String)" vertex="1">
+          <mxGeometry x="1560" y="340" width="500" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="class_NotFoundException" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;NotFoundException&lt;/b&gt;&lt;hr/&gt;+ NotFoundException(message: String)" vertex="1">
+          <mxGeometry x="2100" y="340" width="500" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="class_ConflictException" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;ConflictException&lt;/b&gt;&lt;hr/&gt;+ ConflictException(message: String)" vertex="1">
+          <mxGeometry x="1560" y="540" width="500" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="class_IllegalStateException" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;&amp;lt;&amp;lt;JDK&amp;gt;&amp;gt; IllegalStateException&lt;/b&gt;" vertex="1">
+          <mxGeometry x="2100" y="540" width="500" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="class_GlobalExceptionHandler" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;GlobalExceptionHandler&lt;/b&gt;&lt;hr/&gt;+ handleBadRequest(BadRequestException)&lt;br/&gt;+ handleNotFound(NotFoundException)&lt;br/&gt;+ handleConflict(ConflictException)&lt;br/&gt;+ handleIllegalState(IllegalStateException)&lt;br/&gt;+ handleHttpMessageNotReadable(HttpMessageNotReadableException)&lt;br/&gt;+ handleMethodArgumentTypeMismatch(MethodArgumentTypeMismatchException)&lt;br/&gt;+ handleValidationErrors(MethodArgumentNotValidException)&lt;br/&gt;- createErrorResponse(HttpStatus, RuntimeException)" vertex="1">
+          <mxGeometry x="1560" y="800" width="1040" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="type_HttpMessageNotReadableException" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;&amp;lt;&amp;lt;Spring&amp;gt;&amp;gt; HttpMessageNotReadableException&lt;/b&gt;" vertex="1">
+          <mxGeometry x="1560" y="1330" width="330" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="type_MethodArgumentTypeMismatchException" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;&amp;lt;&amp;lt;Spring&amp;gt;&amp;gt; MethodArgumentTypeMismatchException&lt;/b&gt;" vertex="1">
+          <mxGeometry x="1920" y="1330" width="330" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="type_MethodArgumentNotValidException" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;&amp;lt;&amp;lt;Spring&amp;gt;&amp;gt; MethodArgumentNotValidException&lt;/b&gt;" vertex="1">
+          <mxGeometry x="2280" y="1330" width="320" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="dep_loader_studentservice" parent="1" source="class_SampleDataLoader" target="ref_StudentService" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;exitX=1;exitY=0.25;entryX=0;entryY=0.5" edge="1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep_loader_moduleservice" parent="1" source="class_SampleDataLoader" target="ref_ModuleService" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;exitX=1;exitY=0.25;entryX=0;entryY=0.5" edge="1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep_loader_lecturerservice" parent="1" source="class_SampleDataLoader" target="ref_LecturerService" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;exitX=1;exitY=0.25;entryX=0;entryY=0.5" edge="1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep_loader_enrolmentservice" parent="1" source="class_SampleDataLoader" target="ref_EnrolmentService" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;exitX=1;exitY=0.25;entryX=0;entryY=0.5" edge="1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep_config_rule_interface" parent="1" source="class_EnrolmentRuleConfiguration" target="class_FullModuleEnrolmentRule" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;exitX=1;exitY=0.35;entryX=0;entryY=0.5" edge="1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep_config_reject_rule" parent="1" source="class_EnrolmentRuleConfiguration" target="class_RejectWhenFullRule" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;exitX=1;exitY=0.75;entryX=0;entryY=0.5" edge="1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep_config_waiting_rule" parent="1" source="class_EnrolmentRuleConfiguration" target="class_WaitingListWhenFullRule" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;exitX=1;exitY=0.85;entryX=0;entryY=0.5" edge="1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="realizes_reject_rule" parent="1" source="class_RejectWhenFullRule" target="class_FullModuleEnrolmentRule" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=block;endFill=0;exitX=0.5;exitY=0;entryX=0.25;entryY=1" edge="1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="realizes_waiting_rule" parent="1" source="class_WaitingListWhenFullRule" target="class_FullModuleEnrolmentRule" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=block;endFill=0;exitX=0.5;exitY=0;entryX=0.75;entryY=1" edge="1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inherits_badrequestexception_runtime" parent="1" source="class_BadRequestException" target="class_RuntimeException" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;endArrow=block;endFill=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1" edge="1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inherits_notfoundexception_runtime" parent="1" source="class_NotFoundException" target="class_RuntimeException" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;endArrow=block;endFill=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1" edge="1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inherits_conflictexception_runtime" parent="1" source="class_ConflictException" target="class_RuntimeException" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;endArrow=block;endFill=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1" edge="1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inherits_illegalstateexception_runtime" parent="1" source="class_IllegalStateException" target="class_RuntimeException" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;endArrow=block;endFill=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1" edge="1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="handles_badrequestexception" parent="1" source="class_GlobalExceptionHandler" target="class_BadRequestException" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1" edge="1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="handles_notfoundexception" parent="1" source="class_GlobalExceptionHandler" target="class_NotFoundException" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1" edge="1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="handles_conflictexception" parent="1" source="class_GlobalExceptionHandler" target="class_ConflictException" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1" edge="1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="handles_illegalstateexception" parent="1" source="class_GlobalExceptionHandler" target="class_IllegalStateException" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1" edge="1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="handles_httpmessagenotreadableexception" parent="1" source="class_GlobalExceptionHandler" target="type_HttpMessageNotReadableException" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0" edge="1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="handles_methodargumenttypemismatchexception" parent="1" source="class_GlobalExceptionHandler" target="type_MethodArgumentTypeMismatchException" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0" edge="1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="handles_methodargumentnotvalidexception" parent="1" source="class_GlobalExceptionHandler" target="type_MethodArgumentNotValidException" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0" edge="1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep_reject_rule_conflict_exception" parent="1" source="class_RejectWhenFullRule" target="class_ConflictException" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;exitX=1;exitY=0.7;entryX=0;entryY=0.5" edge="1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
