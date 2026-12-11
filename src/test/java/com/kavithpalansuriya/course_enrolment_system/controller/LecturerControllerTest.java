@@ -2,6 +2,8 @@ package com.kavithpalansuriya.course_enrolment_system.controller;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -23,6 +25,9 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import com.kavithpalansuriya.course_enrolment_system.exception.BadRequestException;
+import com.kavithpalansuriya.course_enrolment_system.exception.ConflictException;
+import com.kavithpalansuriya.course_enrolment_system.exception.NotFoundException;
 import com.kavithpalansuriya.course_enrolment_system.model.Lecturer;
 import com.kavithpalansuriya.course_enrolment_system.service.LecturerService;
 
@@ -43,8 +48,7 @@ class LecturerControllerTest {
     @Test
     void createsLecturerAndReturns201() throws Exception {
         Lecturer lecturer = createLecturer(1L);
-        when(lecturerService.lecturerExistsById(1L)).thenReturn(false);
-        when(lecturerService.saveLecturer(any(Lecturer.class))).thenReturn(lecturer);
+        when(lecturerService.createLecturer(any(Lecturer.class))).thenReturn(lecturer);
 
         mockMvc.perform(post("/lecturers")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -56,13 +60,14 @@ class LecturerControllerTest {
                 .andExpect(jsonPath("$.email").value("anushka.wijesinghe@example.com"))
                 .andExpect(jsonPath("$.department").value("Computing"));
 
-        verify(lecturerService).saveLecturer(any(Lecturer.class));
+        verify(lecturerService).createLecturer(any(Lecturer.class));
     }
 
     @Test
     void returns409WhenCreatingLecturerWithExistingId() throws Exception {
         Lecturer lecturer = createLecturer(1L);
-        when(lecturerService.lecturerExistsById(1L)).thenReturn(true);
+        when(lecturerService.createLecturer(any(Lecturer.class)))
+                .thenThrow(new ConflictException("A lecturer with ID 1 already exists."));
 
         mockMvc.perform(post("/lecturers")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -71,7 +76,7 @@ class LecturerControllerTest {
                 .andExpect(jsonPath("$.status").value(409))
                 .andExpect(jsonPath("$.message").value("A lecturer with ID 1 already exists."));
 
-        verify(lecturerService, never()).saveLecturer(any(Lecturer.class));
+        verify(lecturerService).createLecturer(any(Lecturer.class));
     }
 
     @Test
@@ -87,7 +92,7 @@ class LecturerControllerTest {
                 .andExpect(jsonPath("$.status").value(400))
                 .andExpect(jsonPath("$.message").value(containsString("lecturerId")));
 
-        verify(lecturerService, never()).saveLecturer(any(Lecturer.class));
+        verify(lecturerService, never()).createLecturer(any(Lecturer.class));
     }
 
     @Test
@@ -103,7 +108,7 @@ class LecturerControllerTest {
                 .andExpect(jsonPath("$.status").value(400))
                 .andExpect(jsonPath("$.message").value(containsString("lecturerId")));
 
-        verify(lecturerService, never()).saveLecturer(any(Lecturer.class));
+        verify(lecturerService, never()).createLecturer(any(Lecturer.class));
     }
 
     @Test
@@ -119,7 +124,7 @@ class LecturerControllerTest {
                 .andExpect(jsonPath("$.status").value(400))
                 .andExpect(jsonPath("$.message").value(containsString("firstName")));
 
-        verify(lecturerService, never()).saveLecturer(any(Lecturer.class));
+        verify(lecturerService, never()).createLecturer(any(Lecturer.class));
     }
 
     @Test
@@ -135,7 +140,7 @@ class LecturerControllerTest {
                 .andExpect(jsonPath("$.status").value(400))
                 .andExpect(jsonPath("$.message").value(containsString("lastName")));
 
-        verify(lecturerService, never()).saveLecturer(any(Lecturer.class));
+        verify(lecturerService, never()).createLecturer(any(Lecturer.class));
     }
 
     @Test
@@ -151,7 +156,7 @@ class LecturerControllerTest {
                 .andExpect(jsonPath("$.status").value(400))
                 .andExpect(jsonPath("$.message").value(containsString("email")));
 
-        verify(lecturerService, never()).saveLecturer(any(Lecturer.class));
+        verify(lecturerService, never()).createLecturer(any(Lecturer.class));
     }
 
     @Test
@@ -167,7 +172,7 @@ class LecturerControllerTest {
                 .andExpect(jsonPath("$.status").value(400))
                 .andExpect(jsonPath("$.message").value(containsString("department")));
 
-        verify(lecturerService, never()).saveLecturer(any(Lecturer.class));
+        verify(lecturerService, never()).createLecturer(any(Lecturer.class));
     }
 
     @Test
@@ -280,8 +285,7 @@ class LecturerControllerTest {
     void updatesExistingLecturerAndReturns200() throws Exception {
         Lecturer updatedLecturer = new Lecturer(
                 1L, "Anushka", "Wijesinghe", "anushka.updated@example.com", "Computing");
-        when(lecturerService.lecturerExistsById(1L)).thenReturn(true);
-        when(lecturerService.saveLecturer(any(Lecturer.class))).thenReturn(updatedLecturer);
+        when(lecturerService.updateLecturer(eq(1L), any(Lecturer.class))).thenReturn(updatedLecturer);
 
         mockMvc.perform(put("/lecturers/1")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -290,26 +294,28 @@ class LecturerControllerTest {
                 .andExpect(jsonPath("$.lecturerId").value(1))
                 .andExpect(jsonPath("$.email").value("anushka.updated@example.com"));
 
-        verify(lecturerService).saveLecturer(any(Lecturer.class));
+        verify(lecturerService).updateLecturer(eq(1L), any(Lecturer.class));
     }
 
     @Test
-    void returns404WhenUpdatingMissingLecturer() throws Exception {
-        when(lecturerService.lecturerExistsById(99L)).thenReturn(false);
+    void returns404WhenUpdatingMissingLecturerEvenWhenBodyIdDiffers() throws Exception {
+        when(lecturerService.updateLecturer(eq(99L), any(Lecturer.class)))
+                .thenThrow(new NotFoundException("Lecturer with ID 99 was not found."));
 
         mockMvc.perform(put("/lecturers/99")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(createLecturer(99L))))
+                        .content(objectMapper.writeValueAsString(createLecturer(1L))))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.status").value(404))
                 .andExpect(jsonPath("$.message").value("Lecturer with ID 99 was not found."));
 
-        verify(lecturerService, never()).saveLecturer(any(Lecturer.class));
+        verify(lecturerService).updateLecturer(eq(99L), any(Lecturer.class));
     }
 
     @Test
     void returns400AndDoesNotSaveWhenUpdateBodyIdDoesNotMatchUrlId() throws Exception {
-        when(lecturerService.lecturerExistsById(1L)).thenReturn(true);
+        when(lecturerService.updateLecturer(eq(1L), any(Lecturer.class)))
+                .thenThrow(new BadRequestException("The lecturer ID in the body must match the URL ID."));
 
         mockMvc.perform(put("/lecturers/1")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -319,13 +325,11 @@ class LecturerControllerTest {
                 .andExpect(jsonPath("$.message")
                         .value("The lecturer ID in the body must match the URL ID."));
 
-        verify(lecturerService, never()).saveLecturer(any(Lecturer.class));
+        verify(lecturerService).updateLecturer(eq(1L), any(Lecturer.class));
     }
 
     @Test
     void deletesExistingLecturerAndReturns204() throws Exception {
-        when(lecturerService.lecturerExistsById(1L)).thenReturn(true);
-
         mockMvc.perform(delete("/lecturers/1"))
                 .andExpect(status().isNoContent())
                 .andExpect(content().string(""));
@@ -335,14 +339,15 @@ class LecturerControllerTest {
 
     @Test
     void returns404WhenDeletingMissingLecturer() throws Exception {
-        when(lecturerService.lecturerExistsById(99L)).thenReturn(false);
+        doThrow(new NotFoundException("Lecturer with ID 99 was not found."))
+                .when(lecturerService).deleteLecturerById(99L);
 
         mockMvc.perform(delete("/lecturers/99"))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.status").value(404))
                 .andExpect(jsonPath("$.message").value("Lecturer with ID 99 was not found."));
 
-        verify(lecturerService, never()).deleteLecturerById(99L);
+        verify(lecturerService).deleteLecturerById(99L);
     }
 
     private Lecturer createLecturer(Long lecturerId) {
