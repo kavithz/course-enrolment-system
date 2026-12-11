@@ -17,7 +17,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.kavithpalansuriya.course_enrolment_system.exception.BadRequestException;
-import com.kavithpalansuriya.course_enrolment_system.exception.ConflictException;
 import com.kavithpalansuriya.course_enrolment_system.exception.NotFoundException;
 import com.kavithpalansuriya.course_enrolment_system.model.Module;
 import com.kavithpalansuriya.course_enrolment_system.service.ModuleService;
@@ -39,12 +38,8 @@ public class ModuleController {
         if (module == null || module.getModuleId() == null) {
             throw new BadRequestException("A module ID is required.");
         }
-        if (moduleService.moduleExistsById(module.getModuleId())) {
-            throw new ConflictException(
-                    "A module with ID " + module.getModuleId() + " already exists.");
-        }
 
-        Module savedModule = moduleService.saveModule(module);
+        Module savedModule = moduleService.createModule(module);
         return ResponseEntity.status(HttpStatus.CREATED).body(savedModule);
     }
 
@@ -81,27 +76,17 @@ public class ModuleController {
     @Operation(summary = "Update an existing module")
     @PutMapping("/{id}")
     public ResponseEntity<?> updateModule(@PathVariable Long id, @Valid @RequestBody Module module) {
-        if (!moduleService.moduleExistsById(id)) {
-            throw new NotFoundException("Module with ID " + id + " was not found.");
-        }
         if (module == null) {
             throw new BadRequestException("A module request body is required.");
         }
-        if (!id.equals(module.getModuleId())) {
-            throw new BadRequestException("The module ID in the body must match the URL ID.");
-        }
 
-        Module updatedModule = moduleService.saveModule(module);
+        Module updatedModule = moduleService.updateModule(id, module);
         return ResponseEntity.ok(updatedModule);
     }
 
     @Operation(summary = "Delete a module by ID")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteModule(@PathVariable Long id) {
-        if (!moduleService.moduleExistsById(id)) {
-            throw new NotFoundException("Module with ID " + id + " was not found.");
-        }
-
         moduleService.deleteModuleById(id);
         return ResponseEntity.noContent().build();
     }
