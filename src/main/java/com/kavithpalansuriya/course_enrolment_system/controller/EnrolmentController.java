@@ -52,10 +52,6 @@ public class EnrolmentController {
     @Operation(summary = "Delete an enrolment by ID")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteEnrolment(@PathVariable Long id) {
-        if (!enrolmentService.enrolmentExistsById(id)) {
-            throw new NotFoundException("Enrolment with ID " + id + " was not found.");
-        }
-
         enrolmentService.deleteEnrolmentById(id);
         return ResponseEntity.noContent().build();
     }
