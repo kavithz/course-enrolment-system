@@ -4,7 +4,7 @@ import java.time.LocalDate;
 
 // Connects a student to a module and records the enrolment details
 public class Enrolment {
-    // These references connect this enrolment to the existing student and module.
+    // These references connect this enrolment to the existing student and module
     private Long enrolmentId;
     private Student student;
     private Module module;
@@ -17,7 +17,7 @@ public class Enrolment {
         WAITING
     }
 
-    // Creates an enrolment using the supplied details.
+    // Creates an enrolment using the supplied details
     public Enrolment(Long enrolmentId, Student student, Module module, LocalDate enrolmentDate, Status status) {
         this.enrolmentId = enrolmentId;
         this.student = student;
