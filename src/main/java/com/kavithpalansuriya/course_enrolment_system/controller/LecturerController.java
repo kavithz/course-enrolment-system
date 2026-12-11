@@ -17,7 +17,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.kavithpalansuriya.course_enrolment_system.exception.BadRequestException;
-import com.kavithpalansuriya.course_enrolment_system.exception.ConflictException;
 import com.kavithpalansuriya.course_enrolment_system.exception.NotFoundException;
 import com.kavithpalansuriya.course_enrolment_system.model.Lecturer;
 import com.kavithpalansuriya.course_enrolment_system.service.LecturerService;
@@ -39,12 +38,8 @@ public class LecturerController {
         if (lecturer == null || lecturer.getLecturerId() == null) {
             throw new BadRequestException("A lecturer ID is required.");
         }
-        if (lecturerService.lecturerExistsById(lecturer.getLecturerId())) {
-            throw new ConflictException(
-                    "A lecturer with ID " + lecturer.getLecturerId() + " already exists.");
-        }
 
-        Lecturer savedLecturer = lecturerService.saveLecturer(lecturer);
+        Lecturer savedLecturer = lecturerService.createLecturer(lecturer);
         return ResponseEntity.status(HttpStatus.CREATED).body(savedLecturer);
     }
 
@@ -81,27 +76,17 @@ public class LecturerController {
     @Operation(summary = "Update an existing lecturer")
     @PutMapping("/{id}")
     public ResponseEntity<?> updateLecturer(@PathVariable Long id, @Valid @RequestBody Lecturer lecturer) {
-        if (!lecturerService.lecturerExistsById(id)) {
-            throw new NotFoundException("Lecturer with ID " + id + " was not found.");
-        }
         if (lecturer == null) {
             throw new BadRequestException("A lecturer request body is required.");
         }
-        if (!id.equals(lecturer.getLecturerId())) {
-            throw new BadRequestException("The lecturer ID in the body must match the URL ID.");
-        }
 
-        Lecturer updatedLecturer = lecturerService.saveLecturer(lecturer);
+        Lecturer updatedLecturer = lecturerService.updateLecturer(id, lecturer);
         return ResponseEntity.ok(updatedLecturer);
     }
 
     @Operation(summary = "Delete a lecturer by ID")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteLecturer(@PathVariable Long id) {
-        if (!lecturerService.lecturerExistsById(id)) {
-            throw new NotFoundException("Lecturer with ID " + id + " was not found.");
-        }
-
         lecturerService.deleteLecturerById(id);
         return ResponseEntity.noContent().build();
     }
