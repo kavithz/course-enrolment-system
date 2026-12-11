@@ -7,6 +7,9 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
+import com.kavithpalansuriya.course_enrolment_system.exception.BadRequestException;
+import com.kavithpalansuriya.course_enrolment_system.exception.ConflictException;
+import com.kavithpalansuriya.course_enrolment_system.exception.NotFoundException;
 import com.kavithpalansuriya.course_enrolment_system.model.Module;
 import com.kavithpalansuriya.course_enrolment_system.repository.ModuleRepository;
 
@@ -20,6 +23,26 @@ public class ModuleService {
 
     public Module saveModule(Module module) {
         return moduleRepository.saveModule(module);
+    }
+
+    public Module createModule(Module module) {
+        if (moduleExistsById(module.getModuleId())) {
+            throw new ConflictException(
+                    "A module with ID " + module.getModuleId() + " already exists.");
+        }
+
+        return saveModule(module);
+    }
+
+    public Module updateModule(Long moduleId, Module module) {
+        if (!moduleExistsById(moduleId)) {
+            throw new NotFoundException("Module with ID " + moduleId + " was not found.");
+        }
+        if (!moduleId.equals(module.getModuleId())) {
+            throw new BadRequestException("The module ID in the body must match the URL ID.");
+        }
+
+        return saveModule(module);
     }
 
     public List<Module> getAllModules() {
@@ -48,6 +71,10 @@ public class ModuleService {
     }
 
     public void deleteModuleById(Long moduleId) {
+        if (!moduleExistsById(moduleId)) {
+            throw new NotFoundException("Module with ID " + moduleId + " was not found.");
+        }
+
         moduleRepository.deleteModuleById(moduleId);
     }
 
