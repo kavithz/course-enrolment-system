@@ -7,6 +7,9 @@ import java.util.Objects;
 
 import org.springframework.stereotype.Service;
 
+import com.kavithpalansuriya.course_enrolment_system.exception.BadRequestException;
+import com.kavithpalansuriya.course_enrolment_system.exception.ConflictException;
+import com.kavithpalansuriya.course_enrolment_system.exception.NotFoundException;
 import com.kavithpalansuriya.course_enrolment_system.model.Student;
 import com.kavithpalansuriya.course_enrolment_system.repository.StudentRepository;
 
@@ -20,6 +23,26 @@ public class StudentService {
 
     public Student saveStudent(Student student) {
         return studentRepository.saveStudent(student);
+    }
+
+    public Student createStudent(Student student) {
+        if (studentExistsById(student.getStudentId())) {
+            throw new ConflictException(
+                    "A student with ID " + student.getStudentId() + " already exists.");
+        }
+
+        return saveStudent(student);
+    }
+
+    public Student updateStudent(Long studentId, Student student) {
+        if (!studentExistsById(studentId)) {
+            throw new NotFoundException("Student with ID " + studentId + " was not found.");
+        }
+        if (!studentId.equals(student.getStudentId())) {
+            throw new BadRequestException("The student ID in the body must match the URL ID.");
+        }
+
+        return saveStudent(student);
     }
 
     public List<Student> getAllStudents() {
@@ -48,6 +71,10 @@ public class StudentService {
     }
 
     public void deleteStudentById(Long studentId) {
+        if (!studentExistsById(studentId)) {
+            throw new NotFoundException("Student with ID " + studentId + " was not found.");
+        }
+
         studentRepository.deleteStudentById(studentId);
     }
 
