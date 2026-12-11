@@ -1,6 +1,7 @@
 package com.kavithpalansuriya.course_enrolment_system.repository;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -27,6 +28,13 @@ public class InMemoryEnrolmentHistoryRepository implements EnrolmentHistoryRepos
         return historyRecords.values().stream()
                 .filter(Objects::nonNull)
                 .filter(history -> Objects.equals(history.getStudentId(), studentId))
+                .sorted(Comparator
+                        .comparing(
+                                EnrolmentHistory::getEventTimestamp,
+                                Comparator.nullsLast(Comparator.naturalOrder()))
+                        .thenComparing(
+                                EnrolmentHistory::getHistoryId,
+                                Comparator.nullsLast(Comparator.naturalOrder())))
                 .collect(Collectors.toList());
     }
 
