@@ -17,7 +17,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.kavithpalansuriya.course_enrolment_system.exception.BadRequestException;
-import com.kavithpalansuriya.course_enrolment_system.exception.ConflictException;
 import com.kavithpalansuriya.course_enrolment_system.exception.NotFoundException;
 import com.kavithpalansuriya.course_enrolment_system.model.Student;
 import com.kavithpalansuriya.course_enrolment_system.service.EnrolmentService;
@@ -42,12 +41,8 @@ public class StudentController {
         if (student == null || student.getStudentId() == null) {
             throw new BadRequestException("A student ID is required.");
         }
-        if (studentService.studentExistsById(student.getStudentId())) {
-            throw new ConflictException(
-                    "A student with ID " + student.getStudentId() + " already exists.");
-        }
 
-        Student savedStudent = studentService.saveStudent(student);
+        Student savedStudent = studentService.createStudent(student);
         return ResponseEntity.status(HttpStatus.CREATED).body(savedStudent);
     }
 
@@ -104,27 +99,17 @@ public class StudentController {
     @Operation(summary = "Update an existing student")
     @PutMapping("/{id}")
     public ResponseEntity<?> updateStudent(@PathVariable Long id, @Valid @RequestBody Student student) {
-        if (!studentService.studentExistsById(id)) {
-            throw new NotFoundException("Student with ID " + id + " was not found.");
-        }
         if (student == null) {
             throw new BadRequestException("A student request body is required.");
         }
-        if (!id.equals(student.getStudentId())) {
-            throw new BadRequestException("The student ID in the body must match the URL ID.");
-        }
 
-        Student updatedStudent = studentService.saveStudent(student);
+        Student updatedStudent = studentService.updateStudent(id, student);
         return ResponseEntity.ok(updatedStudent);
     }
 
     @Operation(summary = "Delete a student by ID")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteStudent(@PathVariable Long id) {
-        if (!studentService.studentExistsById(id)) {
-            throw new NotFoundException("Student with ID " + id + " was not found.");
-        }
-
         studentService.deleteStudentById(id);
         return ResponseEntity.noContent().build();
     }
