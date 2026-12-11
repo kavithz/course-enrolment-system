@@ -9,7 +9,7 @@ public interface EnrolmentHistoryRepository {
     // Save a history record and return it
     EnrolmentHistory saveHistory(EnrolmentHistory history);
 
-    // Return history records for one student
+    // Return history records for one student in chronological order
     List<EnrolmentHistory> getHistoryByStudentId(Long studentId);
 
     // Return all history records
