@@ -36,6 +36,8 @@ import com.kavithpalansuriya.course_enrolment_system.model.Module;
 import com.kavithpalansuriya.course_enrolment_system.model.Student;
 import com.kavithpalansuriya.course_enrolment_system.repository.EnrolmentRepository;
 import com.kavithpalansuriya.course_enrolment_system.repository.EnrolmentHistoryRepository;
+import com.kavithpalansuriya.course_enrolment_system.repository.InMemoryEnrolmentHistoryRepository;
+import com.kavithpalansuriya.course_enrolment_system.repository.InMemoryEnrolmentRepository;
 import com.kavithpalansuriya.course_enrolment_system.repository.ModuleRepository;
 import com.kavithpalansuriya.course_enrolment_system.repository.StudentRepository;
 import com.kavithpalansuriya.course_enrolment_system.service.rule.FullModuleEnrolmentRule;
@@ -301,11 +303,49 @@ class EnrolmentServiceTest {
         Enrolment existing = createExistingEnrolment(
                 Long.MAX_VALUE, 102L, 202L, Enrolment.Status.ENROLLED);
         stubEnrolmentInputs(student, module, List.of(existing));
+        when(enrolmentHistoryRepository.getAllHistory()).thenReturn(List.of());
 
         assertThrows(IllegalStateException.class, () -> enrolmentService.enrolStudent(101L, 201L));
 
         verify(enrolmentRepository, never()).saveEnrolment(any(Enrolment.class));
-        verifyNoInteractions(enrolmentHistoryRepository);
+        verify(enrolmentHistoryRepository).getAllHistory();
+        verify(enrolmentHistoryRepository, never()).saveHistory(any(EnrolmentHistory.class));
+    }
+
+    @Test
+    void doesNotReuseEnrolmentIdAfterDeletingAnEnrolment() {
+        InMemoryEnrolmentRepository enrolmentRepository = new InMemoryEnrolmentRepository();
+        InMemoryEnrolmentHistoryRepository historyRepository = new InMemoryEnrolmentHistoryRepository();
+        Student student = createStudent(101L);
+        Module module = createModule(201L, 2);
+        when(studentRepository.findStudentById(101L)).thenReturn(Optional.of(student));
+        when(moduleRepository.findModuleById(201L)).thenReturn(Optional.of(module));
+        EnrolmentService service = new EnrolmentService(
+                enrolmentRepository, historyRepository, studentRepository, moduleRepository, fullModuleEnrolmentRule);
+
+        Enrolment first = service.enrolStudent(101L, 201L);
+        service.deleteEnrolmentById(first.getEnrolmentId());
+        Enrolment second = service.enrolStudent(101L, 201L);
+
+        assertTrue(second.getEnrolmentId() > first.getEnrolmentId());
+        assertEquals(2L, second.getEnrolmentId());
+    }
+
+    @Test
+    void rejectsIdGenerationWhenHighestHistoricalIdCannotBeIncremented() {
+        Student student = createStudent(101L);
+        Module module = createModule(201L, 1);
+        stubEnrolmentInputs(student, module, List.of());
+        when(enrolmentHistoryRepository.getAllHistory()).thenReturn(List.of(new EnrolmentHistory(
+                1L, Long.MAX_VALUE, 102L, 202L, "ICT202", "Programming",
+                EnrolmentHistory.EventType.DELETED, Enrolment.Status.ENROLLED,
+                LocalDateTime.now())));
+
+        assertThrows(IllegalStateException.class, () -> enrolmentService.enrolStudent(101L, 201L));
+
+        verify(enrolmentRepository, never()).saveEnrolment(any(Enrolment.class));
+        verify(enrolmentHistoryRepository).getAllHistory();
+        verify(enrolmentHistoryRepository, never()).saveHistory(any(EnrolmentHistory.class));
     }
 
     private void verifyBasicDependenciesWereNotUsed() {
@@ -400,15 +440,16 @@ class EnrolmentServiceTest {
     }
 
     @Test
-    void deleteEnrolmentByIdDelegatesCorrectIdToRepository() {
-        // The service asks its repository to delete the requested ID
+    void throwsNotFoundAndSkipsHistoryAndRepositoryDeletionWhenEnrolmentIsMissing() {
         when(enrolmentRepository.findEnrolmentById(1L)).thenReturn(Optional.empty());
 
-        enrolmentService.deleteEnrolmentById(1L);
+        NotFoundException exception = assertThrows(
+                NotFoundException.class, () -> enrolmentService.deleteEnrolmentById(1L));
 
+        assertEquals("Enrolment with ID 1 was not found.", exception.getMessage());
         verify(enrolmentRepository).findEnrolmentById(1L);
-        verify(enrolmentRepository).deleteEnrolmentById(1L);
-        verifyBasicDependenciesWereNotUsed();
+        verify(enrolmentRepository, never()).deleteEnrolmentById(1L);
+        verifyNoInteractions(enrolmentHistoryRepository);
     }
 
     @Test
@@ -439,16 +480,6 @@ class EnrolmentServiceTest {
         assertEquals(EnrolmentHistory.EventType.DELETED, history.getEventType());
         assertEquals(Enrolment.Status.ENROLLED, history.getEnrolmentStatus());
         assertNotNull(history.getEventTimestamp());
-    }
-
-    @Test
-    void doesNotCreateHistoryWhenDeletingMissingEnrolment() {
-        when(enrolmentRepository.findEnrolmentById(99L)).thenReturn(Optional.empty());
-
-        enrolmentService.deleteEnrolmentById(99L);
-
-        verify(enrolmentRepository).deleteEnrolmentById(99L);
-        verifyNoInteractions(enrolmentHistoryRepository);
     }
 
     @Test
