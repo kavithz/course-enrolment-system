@@ -2,6 +2,8 @@ package com.kavithpalansuriya.course_enrolment_system.controller;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -25,6 +27,8 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import com.kavithpalansuriya.course_enrolment_system.exception.BadRequestException;
+import com.kavithpalansuriya.course_enrolment_system.exception.ConflictException;
 import com.kavithpalansuriya.course_enrolment_system.exception.NotFoundException;
 import com.kavithpalansuriya.course_enrolment_system.model.Enrolment;
 import com.kavithpalansuriya.course_enrolment_system.model.EnrolmentHistory;
@@ -53,8 +57,7 @@ class StudentControllerTest {
     @Test
     void createsStudentAndReturns201() throws Exception {
         Student student = createStudent(1L, "Kasun", "Perera", "kasunperera@gmail.com");
-        when(studentService.studentExistsById(1L)).thenReturn(false);
-        when(studentService.saveStudent(any(Student.class))).thenReturn(student);
+        when(studentService.createStudent(any(Student.class))).thenReturn(student);
 
         mockMvc.perform(post("/students")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -65,13 +68,14 @@ class StudentControllerTest {
                 .andExpect(jsonPath("$.lastName").value("Perera"))
                 .andExpect(jsonPath("$.email").value("kasunperera@gmail.com"));
 
-        verify(studentService).saveStudent(any(Student.class));
+        verify(studentService).createStudent(any(Student.class));
     }
 
     @Test
     void returns409WhenCreatingStudentWithExistingId() throws Exception {
         Student student = createStudent(1L, "Kasun", "Perera", "kasunperera@gmail.com");
-        when(studentService.studentExistsById(1L)).thenReturn(true);
+        when(studentService.createStudent(any(Student.class)))
+                .thenThrow(new ConflictException("A student with ID 1 already exists."));
 
         mockMvc.perform(post("/students")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -80,7 +84,7 @@ class StudentControllerTest {
                 .andExpect(jsonPath("$.status").value(409))
                 .andExpect(jsonPath("$.message").value("A student with ID 1 already exists."));
 
-        verify(studentService, never()).saveStudent(any(Student.class));
+        verify(studentService).createStudent(any(Student.class));
     }
 
     @Test
@@ -96,7 +100,7 @@ class StudentControllerTest {
                 .andExpect(jsonPath("$.status").value(400))
                 .andExpect(jsonPath("$.message").value(containsString("studentId")));
 
-        verify(studentService, never()).saveStudent(any(Student.class));
+        verify(studentService, never()).createStudent(any(Student.class));
     }
 
     @Test
@@ -110,7 +114,7 @@ class StudentControllerTest {
                 .andExpect(jsonPath("$.status").value(400))
                 .andExpect(jsonPath("$.message").value(containsString("studentId")));
 
-        verify(studentService, never()).saveStudent(any(Student.class));
+        verify(studentService, never()).createStudent(any(Student.class));
     }
 
     @Test
@@ -126,7 +130,7 @@ class StudentControllerTest {
                 .andExpect(jsonPath("$.status").value(400))
                 .andExpect(jsonPath("$.message").value(containsString("firstName")));
 
-        verify(studentService, never()).saveStudent(any(Student.class));
+        verify(studentService, never()).createStudent(any(Student.class));
     }
 
     @Test
@@ -142,7 +146,7 @@ class StudentControllerTest {
                 .andExpect(jsonPath("$.status").value(400))
                 .andExpect(jsonPath("$.message").value(containsString("lastName")));
 
-        verify(studentService, never()).saveStudent(any(Student.class));
+        verify(studentService, never()).createStudent(any(Student.class));
     }
 
     @Test
@@ -158,7 +162,7 @@ class StudentControllerTest {
                 .andExpect(jsonPath("$.status").value(400))
                 .andExpect(jsonPath("$.message").value(containsString("email")));
 
-        verify(studentService, never()).saveStudent(any(Student.class));
+        verify(studentService, never()).createStudent(any(Student.class));
     }
 
     @Test
@@ -171,7 +175,7 @@ class StudentControllerTest {
                 .andExpect(jsonPath("$.message")
                         .value("Request body is missing or contains invalid JSON."));
 
-        verify(studentService, never()).saveStudent(any(Student.class));
+        verify(studentService, never()).createStudent(any(Student.class));
     }
 
     @Test
@@ -188,7 +192,7 @@ class StudentControllerTest {
                 .andExpect(jsonPath("$.message")
                         .value("Request body is missing or contains invalid JSON."));
 
-        verify(studentService, never()).saveStudent(any(Student.class));
+        verify(studentService, never()).createStudent(any(Student.class));
     }
 
     @Test
@@ -394,8 +398,7 @@ class StudentControllerTest {
     @Test
     void updatesExistingStudentAndReturns200() throws Exception {
         Student updatedStudent = createStudent(1L, "Kasun", "Perera", "kasun.updated@gmail.com");
-        when(studentService.studentExistsById(1L)).thenReturn(true);
-        when(studentService.saveStudent(any(Student.class))).thenReturn(updatedStudent);
+        when(studentService.updateStudent(eq(1L), any(Student.class))).thenReturn(updatedStudent);
 
         mockMvc.perform(put("/students/1")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -404,13 +407,14 @@ class StudentControllerTest {
                 .andExpect(jsonPath("$.studentId").value(1))
                 .andExpect(jsonPath("$.email").value("kasun.updated@gmail.com"));
 
-        verify(studentService).saveStudent(any(Student.class));
+        verify(studentService).updateStudent(eq(1L), any(Student.class));
     }
 
     @Test
-    void returns404WhenUpdatingMissingStudent() throws Exception {
-        Student student = createStudent(99L, "Kasun", "Perera", "kasunperera@gmail.com");
-        when(studentService.studentExistsById(99L)).thenReturn(false);
+    void returns404WhenUpdatingMissingStudentEvenWhenBodyIdDiffers() throws Exception {
+        Student student = createStudent(1L, "Kasun", "Perera", "kasunperera@gmail.com");
+        when(studentService.updateStudent(eq(99L), any(Student.class)))
+                .thenThrow(new NotFoundException("Student with ID 99 was not found."));
 
         mockMvc.perform(put("/students/99")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -419,13 +423,14 @@ class StudentControllerTest {
                 .andExpect(jsonPath("$.status").value(404))
                 .andExpect(jsonPath("$.message").value("Student with ID 99 was not found."));
 
-        verify(studentService, never()).saveStudent(any(Student.class));
+        verify(studentService).updateStudent(eq(99L), any(Student.class));
     }
 
     @Test
     void returns400WhenUpdateBodyIdDoesNotMatchUrlId() throws Exception {
         Student student = createStudent(2L, "Kasun", "Perera", "kasunperera@gmail.com");
-        when(studentService.studentExistsById(1L)).thenReturn(true);
+        when(studentService.updateStudent(eq(1L), any(Student.class)))
+                .thenThrow(new BadRequestException("The student ID in the body must match the URL ID."));
 
         mockMvc.perform(put("/students/1")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -434,13 +439,11 @@ class StudentControllerTest {
                 .andExpect(jsonPath("$.status").value(400))
                 .andExpect(jsonPath("$.message").value("The student ID in the body must match the URL ID."));
 
-        verify(studentService, never()).saveStudent(any(Student.class));
+        verify(studentService).updateStudent(eq(1L), any(Student.class));
     }
 
     @Test
     void deletesExistingStudentAndReturns204() throws Exception {
-        when(studentService.studentExistsById(1L)).thenReturn(true);
-
         mockMvc.perform(delete("/students/1"))
                 .andExpect(status().isNoContent())
                 .andExpect(content().string(""));
@@ -450,14 +453,15 @@ class StudentControllerTest {
 
     @Test
     void returns404WhenDeletingMissingStudent() throws Exception {
-        when(studentService.studentExistsById(99L)).thenReturn(false);
+        doThrow(new NotFoundException("Student with ID 99 was not found."))
+                .when(studentService).deleteStudentById(99L);
 
         mockMvc.perform(delete("/students/99"))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.status").value(404))
                 .andExpect(jsonPath("$.message").value("Student with ID 99 was not found."));
 
-        verify(studentService, never()).deleteStudentById(99L);
+        verify(studentService).deleteStudentById(99L);
     }
 
     private Student createStudent(Long studentId, String firstName, String lastName, String email) {
