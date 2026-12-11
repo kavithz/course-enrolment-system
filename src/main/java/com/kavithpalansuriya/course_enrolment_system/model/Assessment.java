@@ -20,7 +20,7 @@ public abstract class Assessment {
 
     public abstract double calculateWeightedMark(double achievedMark);
 
-    // Checks assessment settings and the student's mark before calculating.
+    // Checks assessment settings and the student's mark before calculating
     protected final void validateWeightedMarkInputs(double achievedMark) {
         int maximumMarks = getMaximumMarks();
         double weightPercentage = getWeightPercentage();
