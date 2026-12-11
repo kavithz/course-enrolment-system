@@ -1,0 +1,172 @@
+<mxfile host="65bd71144e">
+    <diagram id="CourseEnrolmentCoreArchitecture" name="Course Enrolment System - Core Architecture">
+        <mxGraphModel dx="858" dy="928" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2650" pageHeight="2140" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="diagram_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;fontSize=26;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;shadow=0" value="&lt;div&gt;w2149655&lt;/div&gt;Course Enrolment System - Core Architecture" vertex="1">
+                    <mxGeometry height="60" width="2590" x="30" y="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="pkg_controller" parent="1" style="swimlane;startSize=36;horizontal=1;rounded=0;shadow=0;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;fontStyle=1;html=1;" value="controller" vertex="1">
+                    <mxGeometry height="1710" width="550" x="30" y="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="pkg_service" parent="1" style="swimlane;startSize=36;horizontal=1;rounded=0;shadow=0;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;fontStyle=1;html=1;" value="service" vertex="1">
+                    <mxGeometry height="1710" width="640" x="600" y="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="pkg_repository" parent="1" style="swimlane;startSize=36;horizontal=1;rounded=0;shadow=0;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;fontStyle=1;html=1;" value="repository" vertex="1">
+                    <mxGeometry height="1710" width="1390" x="1260" y="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="class_StudentController" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;StudentController&lt;/b&gt;&lt;hr/&gt;- studentService: StudentService&lt;br/&gt;- enrolmentService: EnrolmentService&lt;hr/&gt;+ createStudent(Student)&lt;br/&gt;+ getAllStudents()&lt;br/&gt;+ searchStudents(name)&lt;br/&gt;+ getStudentSummary()&lt;br/&gt;+ getStudentById(id)&lt;br/&gt;+ getEnrolmentsByStudentId(studentId)&lt;br/&gt;+ getEnrolmentHistoryByStudentId(studentId)&lt;br/&gt;+ updateStudent(id, Student)&lt;br/&gt;+ deleteStudent(id)" vertex="1">
+                    <mxGeometry height="400" width="500" x="50" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="class_ModuleController" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;ModuleController&lt;/b&gt;&lt;hr/&gt;- moduleService: ModuleService&lt;hr/&gt;+ createModule(Module)&lt;br/&gt;+ getAllModules()&lt;br/&gt;+ searchModules(name)&lt;br/&gt;+ getModuleSummary()&lt;br/&gt;+ getModuleById(id)&lt;br/&gt;+ updateModule(id, Module)&lt;br/&gt;+ deleteModule(id)" vertex="1">
+                    <mxGeometry height="300" width="500" x="50" y="560" as="geometry"/>
+                </mxCell>
+                <mxCell id="class_EnrolmentController" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;EnrolmentController&lt;/b&gt;&lt;hr/&gt;- enrolmentService: EnrolmentService&lt;hr/&gt;+ enrolStudent(studentId, moduleId)&lt;br/&gt;+ getAllEnrolments()&lt;br/&gt;+ getEnrolmentById(id)&lt;br/&gt;+ deleteEnrolment(id)" vertex="1">
+                    <mxGeometry height="230" width="500" x="50" y="900" as="geometry"/>
+                </mxCell>
+                <mxCell id="class_LecturerController" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;LecturerController&lt;/b&gt;&lt;hr/&gt;- lecturerService: LecturerService&lt;hr/&gt;+ createLecturer(Lecturer)&lt;br/&gt;+ getAllLecturers()&lt;br/&gt;+ searchLecturers(name)&lt;br/&gt;+ getLecturerSummary()&lt;br/&gt;+ getLecturerById(id)&lt;br/&gt;+ updateLecturer(id, Lecturer)&lt;br/&gt;+ deleteLecturer(id)" vertex="1">
+                    <mxGeometry height="300" width="500" x="50" y="1310" as="geometry"/>
+                </mxCell>
+                <mxCell id="class_AssessmentController" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;AssessmentController&lt;/b&gt;&lt;hr/&gt;- assessmentService: AssessmentService&lt;hr/&gt;+ calculateWeightedMark(request)" vertex="1">
+                    <mxGeometry height="160" width="500" x="50" y="1630" as="geometry"/>
+                </mxCell>
+                <mxCell id="class_StudentService" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;StudentService&lt;/b&gt;&lt;hr/&gt;- studentRepository: StudentRepository&lt;hr/&gt;+ createStudent(Student)&lt;br/&gt;+ saveStudent(Student)&lt;br/&gt;+ getAllStudents()&lt;br/&gt;+ searchStudentsByName(name)&lt;br/&gt;+ getTotalStudentCount()&lt;br/&gt;+ findStudentById(id)&lt;br/&gt;+ updateStudent(id, Student)&lt;br/&gt;+ deleteStudentById(id)&lt;br/&gt;+ studentExistsById(id)" vertex="1">
+                    <mxGeometry height="320" width="600" x="620" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="class_ModuleService" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;ModuleService&lt;/b&gt;&lt;hr/&gt;- moduleRepository: ModuleRepository&lt;hr/&gt;+ createModule(Module)&lt;br/&gt;+ saveModule(Module)&lt;br/&gt;+ getAllModules()&lt;br/&gt;+ searchModulesByName(name)&lt;br/&gt;+ getTotalModuleCount()&lt;br/&gt;+ findModuleById(id)&lt;br/&gt;+ updateModule(id, Module)&lt;br/&gt;+ deleteModuleById(id)&lt;br/&gt;+ moduleExistsById(id)" vertex="1">
+                    <mxGeometry height="320" width="600" x="620" y="490" as="geometry"/>
+                </mxCell>
+                <mxCell id="class_EnrolmentService" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;EnrolmentService&lt;/b&gt;&lt;hr/&gt;- enrolmentRepository: EnrolmentRepository&lt;br/&gt;- enrolmentHistoryRepository: EnrolmentHistoryRepository&lt;br/&gt;- studentRepository: StudentRepository&lt;br/&gt;- moduleRepository: ModuleRepository&lt;br/&gt;- fullModuleEnrolmentRule: FullModuleEnrolmentRule&lt;hr/&gt;+ enrolStudent(studentId, moduleId)&lt;br/&gt;+ saveEnrolment(Enrolment)&lt;br/&gt;+ getAllEnrolments()&lt;br/&gt;+ getEnrolmentsByStudentId(studentId)&lt;br/&gt;+ getEnrolmentHistoryByStudentId(studentId)&lt;br/&gt;+ findEnrolmentById(id)&lt;br/&gt;+ deleteEnrolmentById(id)&lt;br/&gt;+ enrolmentExistsById(id)" vertex="1">
+                    <mxGeometry height="450" width="600" x="620" y="830" as="geometry"/>
+                </mxCell>
+                <mxCell id="class_LecturerService" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;LecturerService&lt;/b&gt;&lt;hr/&gt;- lecturerRepository: LecturerRepository&lt;hr/&gt;+ createLecturer(Lecturer)&lt;br/&gt;+ saveLecturer(Lecturer)&lt;br/&gt;+ getAllLecturers()&lt;br/&gt;+ searchLecturersByName(name)&lt;br/&gt;+ getTotalLecturerCount()&lt;br/&gt;+ findLecturerById(id)&lt;br/&gt;+ updateLecturer(id, Lecturer)&lt;br/&gt;+ deleteLecturerById(id)&lt;br/&gt;+ lecturerExistsById(id)" vertex="1">
+                    <mxGeometry height="310" width="600" x="620" y="1310" as="geometry"/>
+                </mxCell>
+                <mxCell id="class_AssessmentService" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;AssessmentService&lt;/font&gt;&lt;/b&gt;&lt;hr&gt;&lt;font size=&quot;3&quot;&gt;+ calculateWeightedMark(assessment: Assessment, achievedMark: double): double&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="160" width="280" x="620" y="1630" as="geometry"/>
+                </mxCell>
+                <mxCell id="pkg_service_rule" parent="1" style="swimlane;startSize=32;horizontal=1;rounded=0;shadow=0;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=18;fontStyle=1;html=1;" value="rule" vertex="1">
+                    <mxGeometry height="170" width="310" x="910" y="1630" as="geometry"/>
+                </mxCell>
+                <mxCell id="interface_FullModuleEnrolmentRule" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=18;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6" value="&lt;b&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt; FullModuleEnrolmentRule&lt;/b&gt;&lt;hr/&gt;+ getStatusWhenFull(): Enrolment.Status" vertex="1">
+                    <mxGeometry height="120" width="280" x="925" y="1670" as="geometry"/>
+                </mxCell>
+                <mxCell id="pkg_model_reference" parent="1" style="swimlane;startSize=32;horizontal=1;rounded=0;shadow=0;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=18;fontStyle=1;html=1;" value="model" vertex="1">
+                    <mxGeometry height="230" width="400" x="600" y="1840" as="geometry"/>
+                </mxCell>
+                <mxCell id="class_Assessment" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;&amp;lt;&amp;lt;abstract&amp;gt;&amp;gt; Assessment&lt;/b&gt;&lt;hr/&gt;+ calculateWeightedMark(achievedMark: double): double {abstract}" vertex="1">
+                    <mxGeometry height="170" width="370" x="620" y="1890" as="geometry"/>
+                </mxCell>
+                <mxCell id="class_StudentRepository" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt; StudentRepository&lt;/b&gt;&lt;hr/&gt;+ saveStudent(Student)&lt;br/&gt;+ getAllStudents()&lt;br/&gt;+ findStudentById(Long)&lt;br/&gt;+ deleteStudentById(Long)&lt;br/&gt;+ studentExistsById(Long)" vertex="1">
+                    <mxGeometry height="260" width="470" x="1290" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="class_InMemoryStudentRepository" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;InMemoryStudentRepository&lt;/b&gt;&lt;hr/&gt;- students: Map&lt;Long, Student&gt;&lt;hr/&gt;+ saveStudent(Student)&lt;br/&gt;+ getAllStudents()&lt;br/&gt;+ findStudentById(Long)&lt;br/&gt;+ deleteStudentById(Long)&lt;br/&gt;+ studentExistsById(Long)" vertex="1">
+                    <mxGeometry height="260" width="820" x="1800" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="class_ModuleRepository" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt; ModuleRepository&lt;/b&gt;&lt;hr/&gt;+ saveModule(Module)&lt;br/&gt;+ getAllModules()&lt;br/&gt;+ findModuleById(Long)&lt;br/&gt;+ deleteModuleById(Long)&lt;br/&gt;+ moduleExistsById(Long)" vertex="1">
+                    <mxGeometry height="260" width="470" x="1290" y="490" as="geometry"/>
+                </mxCell>
+                <mxCell id="class_InMemoryModuleRepository" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;InMemoryModuleRepository&lt;/b&gt;&lt;hr/&gt;- modules: Map&lt;Long, Module&gt;&lt;hr/&gt;+ saveModule(Module)&lt;br/&gt;+ getAllModules()&lt;br/&gt;+ findModuleById(Long)&lt;br/&gt;+ deleteModuleById(Long)&lt;br/&gt;+ moduleExistsById(Long)" vertex="1">
+                    <mxGeometry height="260" width="820" x="1800" y="490" as="geometry"/>
+                </mxCell>
+                <mxCell id="class_EnrolmentRepository" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt; EnrolmentRepository&lt;/b&gt;&lt;hr/&gt;+ saveEnrolment(Enrolment)&lt;br/&gt;+ getAllEnrolments()&lt;br/&gt;+ findEnrolmentById(Long)&lt;br/&gt;+ deleteEnrolmentById(Long)&lt;br/&gt;+ enrolmentExistsById(Long)" vertex="1">
+                    <mxGeometry height="260" width="470" x="1290" y="830" as="geometry"/>
+                </mxCell>
+                <mxCell id="class_InMemoryEnrolmentRepository" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;InMemoryEnrolmentRepository&lt;/b&gt;&lt;hr/&gt;- enrolments: Map&lt;Long, Enrolment&gt;&lt;hr/&gt;+ saveEnrolment(Enrolment)&lt;br/&gt;+ getAllEnrolments()&lt;br/&gt;+ findEnrolmentById(Long)&lt;br/&gt;+ deleteEnrolmentById(Long)&lt;br/&gt;+ enrolmentExistsById(Long)" vertex="1">
+                    <mxGeometry height="260" width="820" x="1800" y="830" as="geometry"/>
+                </mxCell>
+                <mxCell id="class_EnrolmentHistoryRepository" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt; EnrolmentHistoryRepository&lt;/b&gt;&lt;hr/&gt;+ saveHistory(EnrolmentHistory)&lt;br/&gt;+ getHistoryByStudentId(Long)&lt;br/&gt;+ getAllHistory()" vertex="1">
+                    <mxGeometry height="210" width="470" x="1290" y="1570" as="geometry"/>
+                </mxCell>
+                <mxCell id="class_InMemoryEnrolmentHistoryRepository" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;InMemoryEnrolmentHistoryRepository&lt;/b&gt;&lt;hr/&gt;- historyRecords: Map&lt;Long, EnrolmentHistory&gt;&lt;hr/&gt;+ saveHistory(EnrolmentHistory)&lt;br/&gt;+ getHistoryByStudentId(Long)&lt;br/&gt;+ getAllHistory()" vertex="1">
+                    <mxGeometry height="210" width="820" x="1800" y="1570" as="geometry"/>
+                </mxCell>
+                <mxCell id="class_LecturerRepository" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt; LecturerRepository&lt;/b&gt;&lt;hr/&gt;+ saveLecturer(Lecturer)&lt;br/&gt;+ getAllLecturers()&lt;br/&gt;+ findLecturerById(Long)&lt;br/&gt;+ deleteLecturerById(Long)&lt;br/&gt;+ lecturerExistsById(Long)" vertex="1">
+                    <mxGeometry height="260" width="470" x="1290" y="1230" as="geometry"/>
+                </mxCell>
+                <mxCell id="class_InMemoryLecturerRepository" parent="1" style="rounded=0;whiteSpace=wrap;html=1;shadow=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontSize=20;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=7;spacingBottom=7" value="&lt;b&gt;InMemoryLecturerRepository&lt;/b&gt;&lt;hr/&gt;- lecturers: Map&lt;Long, Lecturer&gt;&lt;hr/&gt;+ saveLecturer(Lecturer)&lt;br/&gt;+ getAllLecturers()&lt;br/&gt;+ findLecturerById(Long)&lt;br/&gt;+ deleteLecturerById(Long)&lt;br/&gt;+ lecturerExistsById(Long)" vertex="1">
+                    <mxGeometry height="260" width="820" x="1800" y="1230" as="geometry"/>
+                </mxCell>
+                <mxCell id="dep_controller_student" edge="1" parent="1" source="class_StudentController" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5" target="class_StudentService" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="dep_controller_module" edge="1" parent="1" source="class_ModuleController" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5" target="class_ModuleService" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="dep_controller_lecturer" edge="1" parent="1" source="class_LecturerController" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5" target="class_LecturerService" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="dep_controller_enrolment" edge="1" parent="1" source="class_EnrolmentController" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5" target="class_EnrolmentService" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="dep_controller_assessment" edge="1" parent="1" source="class_AssessmentController" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5" target="class_AssessmentService" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="dep_student_controller_enrolment_service" edge="1" parent="1" source="class_StudentController" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;exitX=0;exitY=0.88;entryX=0;entryY=0.2" target="class_EnrolmentService" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="10" y="502"/>
+                            <mxPoint x="10" y="880"/>
+                            <mxPoint x="610" y="880"/>
+                            <mxPoint x="610" y="920"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="dep_student_student_repository" edge="1" parent="1" source="class_StudentService" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5" target="class_StudentRepository" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="dep_module_module_repository" edge="1" parent="1" source="class_ModuleService" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5" target="class_ModuleRepository" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="dep_lecturer_lecturer_repository" edge="1" parent="1" source="class_LecturerService" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5" target="class_LecturerRepository" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="dep_enrolment_enrolment_repository" edge="1" parent="1" source="class_EnrolmentService" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5" target="class_EnrolmentRepository" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="dep_enrolment_enrolmenthistory_repository" edge="1" parent="1" source="class_EnrolmentService" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5" target="class_EnrolmentHistoryRepository" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="dep_enrolment_student_repository" edge="1" parent="1" source="class_EnrolmentService" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5" target="class_StudentRepository" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="dep_enrolment_module_repository" edge="1" parent="1" source="class_EnrolmentService" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5" target="class_ModuleRepository" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="dep_enrolment_fullmodule_rule" edge="1" parent="1" source="class_EnrolmentService" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;exitX=0.95;exitY=1;entryX=0.996;entryY=0.439;entryDx=0;entryDy=0;entryPerimeter=0;" target="interface_FullModuleEnrolmentRule" value="">
+                    <mxGeometry relative="1" x="-0.0016" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1230" y="1280"/>
+                            <mxPoint x="1230" y="1722.7"/>
+                        </Array>
+                        <mxPoint x="1220" y="1722.5" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="dep_assessmentservice_assessment" edge="1" parent="1" source="class_AssessmentService" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;exitX=0;exitY=0.5;entryX=0;entryY=0.5" target="class_Assessment" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="590" y="1710"/>
+                            <mxPoint x="590" y="1945"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="realizes_student_repository" edge="1" parent="1" source="class_InMemoryStudentRepository" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=block;endFill=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5" target="class_StudentRepository" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="realizes_module_repository" edge="1" parent="1" source="class_InMemoryModuleRepository" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=block;endFill=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5" target="class_ModuleRepository" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="realizes_enrolment_repository" edge="1" parent="1" source="class_InMemoryEnrolmentRepository" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=block;endFill=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5" target="class_EnrolmentRepository" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="realizes_enrolmenthistory_repository" edge="1" parent="1" source="class_InMemoryEnrolmentHistoryRepository" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=block;endFill=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5" target="class_EnrolmentHistoryRepository" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="realizes_lecturer_repository" edge="1" parent="1" source="class_InMemoryLecturerRepository" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#000000;fontColor=#000000;endArrow=block;endFill=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5" target="class_LecturerRepository" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
