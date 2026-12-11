@@ -69,6 +69,48 @@ class InMemoryEnrolmentHistoryRepositoryTest {
     }
 
     @Test
+    void retrievesStudentHistoryInChronologicalOrder() {
+        InMemoryEnrolmentHistoryRepository repository = new InMemoryEnrolmentHistoryRepository();
+        LocalDateTime oldestTimestamp = LocalDateTime.of(2026, 1, 15, 9, 30);
+        LocalDateTime middleTimestamp = LocalDateTime.of(2026, 1, 16, 10, 0);
+        LocalDateTime newestTimestamp = LocalDateTime.of(2026, 1, 17, 11, 0);
+        EnrolmentHistory newest = createHistory(
+                1L, 10L, 101L, 201L, "SLICT101", "Computing Fundamentals",
+                EnrolmentHistory.EventType.DELETED, Enrolment.Status.ENROLLED, newestTimestamp);
+        EnrolmentHistory oldest = createHistory(
+                3L, 10L, 101L, 201L, "SLICT101", "Computing Fundamentals",
+                EnrolmentHistory.EventType.CREATED, Enrolment.Status.ENROLLED, oldestTimestamp);
+        EnrolmentHistory middle = createHistory(
+                2L, 10L, 101L, 201L, "SLICT101", "Computing Fundamentals",
+                EnrolmentHistory.EventType.DELETED, Enrolment.Status.ENROLLED, middleTimestamp);
+        repository.saveHistory(newest);
+        repository.saveHistory(oldest);
+        repository.saveHistory(middle);
+
+        assertEquals(List.of(oldest, middle, newest), repository.getHistoryByStudentId(101L));
+    }
+
+    @Test
+    void ordersStudentHistoryByHistoryIdWhenTimestampsAreEqual() {
+        InMemoryEnrolmentHistoryRepository repository = new InMemoryEnrolmentHistoryRepository();
+        LocalDateTime eventTimestamp = LocalDateTime.of(2026, 1, 15, 9, 30);
+        EnrolmentHistory third = createHistory(
+                3L, 10L, 101L, 201L, "SLICT101", "Computing Fundamentals",
+                EnrolmentHistory.EventType.DELETED, Enrolment.Status.ENROLLED, eventTimestamp);
+        EnrolmentHistory first = createHistory(
+                1L, 10L, 101L, 201L, "SLICT101", "Computing Fundamentals",
+                EnrolmentHistory.EventType.CREATED, Enrolment.Status.ENROLLED, eventTimestamp);
+        EnrolmentHistory second = createHistory(
+                2L, 10L, 101L, 201L, "SLICT101", "Computing Fundamentals",
+                EnrolmentHistory.EventType.DELETED, Enrolment.Status.ENROLLED, eventTimestamp);
+        repository.saveHistory(third);
+        repository.saveHistory(first);
+        repository.saveHistory(second);
+
+        assertEquals(List.of(first, second, third), repository.getHistoryByStudentId(101L));
+    }
+
+    @Test
     void retrievesAllSavedHistoryRecords() {
         // The list contains every history record saved in this repository
         InMemoryEnrolmentHistoryRepository repository = new InMemoryEnrolmentHistoryRepository();
