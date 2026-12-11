@@ -81,9 +81,10 @@ public class EnrolmentService {
     }
 
     public void deleteEnrolmentById(Long enrolmentId) {
-        Optional<Enrolment> existingEnrolment = enrolmentRepository.findEnrolmentById(enrolmentId);
-        existingEnrolment.ifPresent(enrolment ->
-                recordHistory(enrolment, EnrolmentHistory.EventType.DELETED));
+        Enrolment existingEnrolment = enrolmentRepository.findEnrolmentById(enrolmentId)
+                .orElseThrow(() -> new NotFoundException(
+                        "Enrolment with ID " + enrolmentId + " was not found."));
+        recordHistory(existingEnrolment, EnrolmentHistory.EventType.DELETED);
         enrolmentRepository.deleteEnrolmentById(enrolmentId);
     }
 
@@ -127,13 +128,21 @@ public class EnrolmentService {
                 ? Enrolment.Status.ENROLLED
                 : fullModuleEnrolmentRule.getStatusWhenFull();
 
-        long highestExistingId = existingEnrolments.stream()
+        long highestActiveId = existingEnrolments.stream()
                 .filter(Objects::nonNull)
                 .map(Enrolment::getEnrolmentId)
                 .filter(Objects::nonNull)
                 .mapToLong(Long::longValue)
                 .max()
                 .orElse(0L);
+        long highestHistoricalId = enrolmentHistoryRepository.getAllHistory().stream()
+                .filter(Objects::nonNull)
+                .map(EnrolmentHistory::getEnrolmentId)
+                .filter(Objects::nonNull)
+                .mapToLong(Long::longValue)
+                .max()
+                .orElse(0L);
+        long highestExistingId = Math.max(highestActiveId, highestHistoricalId);
         if (highestExistingId == Long.MAX_VALUE) {
             throw new IllegalStateException("Cannot generate another enrolment ID.");
         }
