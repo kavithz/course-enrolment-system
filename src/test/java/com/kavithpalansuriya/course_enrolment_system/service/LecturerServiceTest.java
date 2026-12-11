@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -17,6 +18,9 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import com.kavithpalansuriya.course_enrolment_system.exception.BadRequestException;
+import com.kavithpalansuriya.course_enrolment_system.exception.ConflictException;
+import com.kavithpalansuriya.course_enrolment_system.exception.NotFoundException;
 import com.kavithpalansuriya.course_enrolment_system.model.Lecturer;
 import com.kavithpalansuriya.course_enrolment_system.repository.LecturerRepository;
 
@@ -40,6 +44,71 @@ class LecturerServiceTest {
 
         assertSame(lecturer, savedLecturer);
         verify(lecturerRepository).saveLecturer(lecturer);
+    }
+
+    @Test
+    void createsLecturerWhenIdDoesNotExist() {
+        Lecturer lecturer = new Lecturer(
+                1L, "Sajani", "Wijesinghe", "sajani.wijesinghe@example.lk", "Computing");
+        when(lecturerRepository.lecturerExistsById(1L)).thenReturn(false);
+        when(lecturerRepository.saveLecturer(lecturer)).thenReturn(lecturer);
+
+        assertSame(lecturer, lecturerService.createLecturer(lecturer));
+
+        verify(lecturerRepository).lecturerExistsById(1L);
+        verify(lecturerRepository).saveLecturer(lecturer);
+    }
+
+    @Test
+    void rejectsCreatingLecturerWithExistingId() {
+        Lecturer lecturer = new Lecturer(
+                1L, "Sajani", "Wijesinghe", "sajani.wijesinghe@example.lk", "Computing");
+        when(lecturerRepository.lecturerExistsById(1L)).thenReturn(true);
+
+        ConflictException exception = assertThrows(
+                ConflictException.class, () -> lecturerService.createLecturer(lecturer));
+
+        assertEquals("A lecturer with ID 1 already exists.", exception.getMessage());
+        verify(lecturerRepository, never()).saveLecturer(lecturer);
+    }
+
+    @Test
+    void updatesExistingLecturerWhenIdsMatch() {
+        Lecturer lecturer = new Lecturer(
+                1L, "Sajani", "Wijesinghe", "sajani.updated@example.lk", "Computing");
+        when(lecturerRepository.lecturerExistsById(1L)).thenReturn(true);
+        when(lecturerRepository.saveLecturer(lecturer)).thenReturn(lecturer);
+
+        assertSame(lecturer, lecturerService.updateLecturer(1L, lecturer));
+
+        verify(lecturerRepository).lecturerExistsById(1L);
+        verify(lecturerRepository).saveLecturer(lecturer);
+    }
+
+    @Test
+    void rejectsUpdatingMissingLecturerBeforeCheckingBodyId() {
+        Lecturer lecturer = new Lecturer(
+                2L, "Sajani", "Wijesinghe", "sajani@example.lk", "Computing");
+        when(lecturerRepository.lecturerExistsById(1L)).thenReturn(false);
+
+        NotFoundException exception = assertThrows(
+                NotFoundException.class, () -> lecturerService.updateLecturer(1L, lecturer));
+
+        assertEquals("Lecturer with ID 1 was not found.", exception.getMessage());
+        verify(lecturerRepository, never()).saveLecturer(lecturer);
+    }
+
+    @Test
+    void rejectsUpdatingExistingLecturerWhenIdsDoNotMatch() {
+        Lecturer lecturer = new Lecturer(
+                2L, "Sajani", "Wijesinghe", "sajani@example.lk", "Computing");
+        when(lecturerRepository.lecturerExistsById(1L)).thenReturn(true);
+
+        BadRequestException exception = assertThrows(
+                BadRequestException.class, () -> lecturerService.updateLecturer(1L, lecturer));
+
+        assertEquals("The lecturer ID in the body must match the URL ID.", exception.getMessage());
+        verify(lecturerRepository, never()).saveLecturer(lecturer);
     }
 
     @Test
@@ -164,9 +233,23 @@ class LecturerServiceTest {
     @Test
     void deleteLecturerByIdDelegatesCorrectIdToRepository() {
         // The service asks the repository to delete the requested ID
+        when(lecturerRepository.lecturerExistsById(1L)).thenReturn(true);
+
         lecturerService.deleteLecturerById(1L);
 
+        verify(lecturerRepository).lecturerExistsById(1L);
         verify(lecturerRepository).deleteLecturerById(1L);
+    }
+
+    @Test
+    void rejectsDeletingMissingLecturer() {
+        when(lecturerRepository.lecturerExistsById(99L)).thenReturn(false);
+
+        NotFoundException exception = assertThrows(
+                NotFoundException.class, () -> lecturerService.deleteLecturerById(99L));
+
+        assertEquals("Lecturer with ID 99 was not found.", exception.getMessage());
+        verify(lecturerRepository, never()).deleteLecturerById(99L);
     }
 
     @Test
