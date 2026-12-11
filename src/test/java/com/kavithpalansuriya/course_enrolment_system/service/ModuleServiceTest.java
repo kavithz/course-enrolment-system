@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -17,6 +18,9 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import com.kavithpalansuriya.course_enrolment_system.exception.BadRequestException;
+import com.kavithpalansuriya.course_enrolment_system.exception.ConflictException;
+import com.kavithpalansuriya.course_enrolment_system.exception.NotFoundException;
 import com.kavithpalansuriya.course_enrolment_system.model.Module;
 import com.kavithpalansuriya.course_enrolment_system.repository.ModuleRepository;
 
@@ -39,6 +43,66 @@ class ModuleServiceTest {
 
         assertSame(module, savedModule);
         verify(moduleRepository).saveModule(module);
+    }
+
+    @Test
+    void createsModuleWhenIdDoesNotExist() {
+        Module module = new Module(1L, "ICT101", "Programming Fundamentals", 120, 3);
+        when(moduleRepository.moduleExistsById(1L)).thenReturn(false);
+        when(moduleRepository.saveModule(module)).thenReturn(module);
+
+        assertSame(module, moduleService.createModule(module));
+
+        verify(moduleRepository).moduleExistsById(1L);
+        verify(moduleRepository).saveModule(module);
+    }
+
+    @Test
+    void rejectsCreatingModuleWithExistingId() {
+        Module module = new Module(1L, "ICT101", "Programming Fundamentals", 120, 3);
+        when(moduleRepository.moduleExistsById(1L)).thenReturn(true);
+
+        ConflictException exception = assertThrows(
+                ConflictException.class, () -> moduleService.createModule(module));
+
+        assertEquals("A module with ID 1 already exists.", exception.getMessage());
+        verify(moduleRepository, never()).saveModule(module);
+    }
+
+    @Test
+    void updatesExistingModuleWhenIdsMatch() {
+        Module module = new Module(1L, "ICT101", "Programming Fundamentals", 120, 3);
+        when(moduleRepository.moduleExistsById(1L)).thenReturn(true);
+        when(moduleRepository.saveModule(module)).thenReturn(module);
+
+        assertSame(module, moduleService.updateModule(1L, module));
+
+        verify(moduleRepository).moduleExistsById(1L);
+        verify(moduleRepository).saveModule(module);
+    }
+
+    @Test
+    void rejectsUpdatingMissingModuleBeforeCheckingBodyId() {
+        Module module = new Module(2L, "ICT101", "Programming Fundamentals", 120, 3);
+        when(moduleRepository.moduleExistsById(1L)).thenReturn(false);
+
+        NotFoundException exception = assertThrows(
+                NotFoundException.class, () -> moduleService.updateModule(1L, module));
+
+        assertEquals("Module with ID 1 was not found.", exception.getMessage());
+        verify(moduleRepository, never()).saveModule(module);
+    }
+
+    @Test
+    void rejectsUpdatingExistingModuleWhenIdsDoNotMatch() {
+        Module module = new Module(2L, "ICT101", "Programming Fundamentals", 120, 3);
+        when(moduleRepository.moduleExistsById(1L)).thenReturn(true);
+
+        BadRequestException exception = assertThrows(
+                BadRequestException.class, () -> moduleService.updateModule(1L, module));
+
+        assertEquals("The module ID in the body must match the URL ID.", exception.getMessage());
+        verify(moduleRepository, never()).saveModule(module);
     }
 
     @Test
@@ -143,9 +207,23 @@ class ModuleServiceTest {
     @Test
     void deleteModuleByIdDelegatesCorrectIdToRepository() {
         // The service asks the repository to delete the requested ID
+        when(moduleRepository.moduleExistsById(1L)).thenReturn(true);
+
         moduleService.deleteModuleById(1L);
 
+        verify(moduleRepository).moduleExistsById(1L);
         verify(moduleRepository).deleteModuleById(1L);
+    }
+
+    @Test
+    void rejectsDeletingMissingModule() {
+        when(moduleRepository.moduleExistsById(99L)).thenReturn(false);
+
+        NotFoundException exception = assertThrows(
+                NotFoundException.class, () -> moduleService.deleteModuleById(99L));
+
+        assertEquals("Module with ID 99 was not found.", exception.getMessage());
+        verify(moduleRepository, never()).deleteModuleById(99L);
     }
 
     @Test
