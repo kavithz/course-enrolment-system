@@ -7,6 +7,9 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
+import com.kavithpalansuriya.course_enrolment_system.exception.BadRequestException;
+import com.kavithpalansuriya.course_enrolment_system.exception.ConflictException;
+import com.kavithpalansuriya.course_enrolment_system.exception.NotFoundException;
 import com.kavithpalansuriya.course_enrolment_system.model.Lecturer;
 import com.kavithpalansuriya.course_enrolment_system.repository.LecturerRepository;
 
@@ -20,6 +23,26 @@ public class LecturerService {
 
     public Lecturer saveLecturer(Lecturer lecturer) {
         return lecturerRepository.saveLecturer(lecturer);
+    }
+
+    public Lecturer createLecturer(Lecturer lecturer) {
+        if (lecturerExistsById(lecturer.getLecturerId())) {
+            throw new ConflictException(
+                    "A lecturer with ID " + lecturer.getLecturerId() + " already exists.");
+        }
+
+        return saveLecturer(lecturer);
+    }
+
+    public Lecturer updateLecturer(Long lecturerId, Lecturer lecturer) {
+        if (!lecturerExistsById(lecturerId)) {
+            throw new NotFoundException("Lecturer with ID " + lecturerId + " was not found.");
+        }
+        if (!lecturerId.equals(lecturer.getLecturerId())) {
+            throw new BadRequestException("The lecturer ID in the body must match the URL ID.");
+        }
+
+        return saveLecturer(lecturer);
     }
 
     public List<Lecturer> getAllLecturers() {
@@ -49,6 +72,10 @@ public class LecturerService {
     }
 
     public void deleteLecturerById(Long lecturerId) {
+        if (!lecturerExistsById(lecturerId)) {
+            throw new NotFoundException("Lecturer with ID " + lecturerId + " was not found.");
+        }
+
         lecturerRepository.deleteLecturerById(lecturerId);
     }
 
