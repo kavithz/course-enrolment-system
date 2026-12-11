@@ -1,6 +1,6 @@
 package com.kavithpalansuriya.course_enrolment_system.controller;
 
-import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
@@ -87,8 +87,6 @@ class EnrolmentControllerTest {
 
     @Test
     void deletesExistingEnrolmentAndReturns204() throws Exception {
-        when(enrolmentService.enrolmentExistsById(1L)).thenReturn(true);
-
         mockMvc.perform(delete("/enrolments/1"))
                 .andExpect(status().isNoContent())
                 .andExpect(content().string(""));
@@ -98,14 +96,15 @@ class EnrolmentControllerTest {
 
     @Test
     void returns404WhenDeletingMissingEnrolment() throws Exception {
-        when(enrolmentService.enrolmentExistsById(99L)).thenReturn(false);
+        doThrow(new NotFoundException("Enrolment with ID 99 was not found."))
+                .when(enrolmentService).deleteEnrolmentById(99L);
 
         mockMvc.perform(delete("/enrolments/99"))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.status").value(404))
                 .andExpect(jsonPath("$.message").value("Enrolment with ID 99 was not found."));
 
-        verify(enrolmentService, never()).deleteEnrolmentById(99L);
+        verify(enrolmentService).deleteEnrolmentById(99L);
     }
 
     @Test
