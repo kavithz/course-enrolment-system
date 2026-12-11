@@ -2,6 +2,8 @@ package com.kavithpalansuriya.course_enrolment_system.controller;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -23,6 +25,9 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import com.kavithpalansuriya.course_enrolment_system.exception.BadRequestException;
+import com.kavithpalansuriya.course_enrolment_system.exception.ConflictException;
+import com.kavithpalansuriya.course_enrolment_system.exception.NotFoundException;
 import com.kavithpalansuriya.course_enrolment_system.model.Module;
 import com.kavithpalansuriya.course_enrolment_system.service.ModuleService;
 
@@ -43,8 +48,7 @@ class ModuleControllerTest {
     @Test
     void createsModuleAndReturns201() throws Exception {
         Module module = createModule(1L);
-        when(moduleService.moduleExistsById(1L)).thenReturn(false);
-        when(moduleService.saveModule(any(Module.class))).thenReturn(module);
+        when(moduleService.createModule(any(Module.class))).thenReturn(module);
 
         mockMvc.perform(post("/modules")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -56,13 +60,14 @@ class ModuleControllerTest {
                 .andExpect(jsonPath("$.capacity").value(100))
                 .andExpect(jsonPath("$.credits").value(20));
 
-        verify(moduleService).saveModule(any(Module.class));
+        verify(moduleService).createModule(any(Module.class));
     }
 
     @Test
     void returns409WhenCreatingModuleWithExistingId() throws Exception {
         Module module = createModule(1L);
-        when(moduleService.moduleExistsById(1L)).thenReturn(true);
+        when(moduleService.createModule(any(Module.class)))
+                .thenThrow(new ConflictException("A module with ID 1 already exists."));
 
         mockMvc.perform(post("/modules")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -71,7 +76,7 @@ class ModuleControllerTest {
                 .andExpect(jsonPath("$.status").value(409))
                 .andExpect(jsonPath("$.message").value("A module with ID 1 already exists."));
 
-        verify(moduleService, never()).saveModule(any(Module.class));
+        verify(moduleService).createModule(any(Module.class));
     }
 
     @Test
@@ -87,7 +92,7 @@ class ModuleControllerTest {
                 .andExpect(jsonPath("$.status").value(400))
                 .andExpect(jsonPath("$.message").value(containsString("moduleId")));
 
-        verify(moduleService, never()).saveModule(any(Module.class));
+        verify(moduleService, never()).createModule(any(Module.class));
     }
 
     @Test
@@ -101,7 +106,7 @@ class ModuleControllerTest {
                 .andExpect(jsonPath("$.status").value(400))
                 .andExpect(jsonPath("$.message").value(containsString("moduleId")));
 
-        verify(moduleService, never()).saveModule(any(Module.class));
+        verify(moduleService, never()).createModule(any(Module.class));
     }
 
     @Test
@@ -117,7 +122,7 @@ class ModuleControllerTest {
                 .andExpect(jsonPath("$.status").value(400))
                 .andExpect(jsonPath("$.message").value(containsString("moduleCode")));
 
-        verify(moduleService, never()).saveModule(any(Module.class));
+        verify(moduleService, never()).createModule(any(Module.class));
     }
 
     @Test
@@ -133,7 +138,7 @@ class ModuleControllerTest {
                 .andExpect(jsonPath("$.status").value(400))
                 .andExpect(jsonPath("$.message").value(containsString("moduleName")));
 
-        verify(moduleService, never()).saveModule(any(Module.class));
+        verify(moduleService, never()).createModule(any(Module.class));
     }
 
     @Test
@@ -149,7 +154,7 @@ class ModuleControllerTest {
                 .andExpect(jsonPath("$.status").value(400))
                 .andExpect(jsonPath("$.message").value(containsString("capacity")));
 
-        verify(moduleService, never()).saveModule(any(Module.class));
+        verify(moduleService, never()).createModule(any(Module.class));
     }
 
     @Test
@@ -165,7 +170,7 @@ class ModuleControllerTest {
                 .andExpect(jsonPath("$.status").value(400))
                 .andExpect(jsonPath("$.message").value(containsString("credits")));
 
-        verify(moduleService, never()).saveModule(any(Module.class));
+        verify(moduleService, never()).createModule(any(Module.class));
     }
 
     @Test
@@ -275,8 +280,7 @@ class ModuleControllerTest {
     @Test
     void updatesExistingModuleAndReturns200() throws Exception {
         Module updatedModule = new Module(1L, "5COSC019C", "Object Oriented Programming", 120, 20);
-        when(moduleService.moduleExistsById(1L)).thenReturn(true);
-        when(moduleService.saveModule(any(Module.class))).thenReturn(updatedModule);
+        when(moduleService.updateModule(eq(1L), any(Module.class))).thenReturn(updatedModule);
 
         mockMvc.perform(put("/modules/1")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -285,26 +289,28 @@ class ModuleControllerTest {
                 .andExpect(jsonPath("$.moduleId").value(1))
                 .andExpect(jsonPath("$.capacity").value(120));
 
-        verify(moduleService).saveModule(any(Module.class));
+        verify(moduleService).updateModule(eq(1L), any(Module.class));
     }
 
     @Test
-    void returns404WhenUpdatingMissingModule() throws Exception {
-        when(moduleService.moduleExistsById(99L)).thenReturn(false);
+    void returns404WhenUpdatingMissingModuleEvenWhenBodyIdDiffers() throws Exception {
+        when(moduleService.updateModule(eq(99L), any(Module.class)))
+                .thenThrow(new NotFoundException("Module with ID 99 was not found."));
 
         mockMvc.perform(put("/modules/99")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(createModule(99L))))
+                        .content(objectMapper.writeValueAsString(createModule(1L))))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.status").value(404))
                 .andExpect(jsonPath("$.message").value("Module with ID 99 was not found."));
 
-        verify(moduleService, never()).saveModule(any(Module.class));
+        verify(moduleService).updateModule(eq(99L), any(Module.class));
     }
 
     @Test
     void returns400AndDoesNotSaveWhenUpdateBodyIdDoesNotMatchUrlId() throws Exception {
-        when(moduleService.moduleExistsById(1L)).thenReturn(true);
+        when(moduleService.updateModule(eq(1L), any(Module.class)))
+                .thenThrow(new BadRequestException("The module ID in the body must match the URL ID."));
 
         mockMvc.perform(put("/modules/1")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -313,13 +319,11 @@ class ModuleControllerTest {
                 .andExpect(jsonPath("$.status").value(400))
                 .andExpect(jsonPath("$.message").value("The module ID in the body must match the URL ID."));
 
-        verify(moduleService, never()).saveModule(any(Module.class));
+        verify(moduleService).updateModule(eq(1L), any(Module.class));
     }
 
     @Test
     void deletesExistingModuleAndReturns204() throws Exception {
-        when(moduleService.moduleExistsById(1L)).thenReturn(true);
-
         mockMvc.perform(delete("/modules/1"))
                 .andExpect(status().isNoContent())
                 .andExpect(content().string(""));
@@ -329,14 +333,15 @@ class ModuleControllerTest {
 
     @Test
     void returns404WhenDeletingMissingModule() throws Exception {
-        when(moduleService.moduleExistsById(99L)).thenReturn(false);
+        doThrow(new NotFoundException("Module with ID 99 was not found."))
+                .when(moduleService).deleteModuleById(99L);
 
         mockMvc.perform(delete("/modules/99"))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.status").value(404))
                 .andExpect(jsonPath("$.message").value("Module with ID 99 was not found."));
 
-        verify(moduleService, never()).deleteModuleById(99L);
+        verify(moduleService).deleteModuleById(99L);
     }
 
     private Module createModule(Long moduleId) {
