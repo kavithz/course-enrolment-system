@@ -46,11 +46,11 @@ public class SampleDataLoader implements ApplicationRunner {
 
     private void loadStudents() {
         List<Student> samples = List.of(
-                new Student(null, "Kasun", "Perera", "kasun.perera@example.com"),
-                new Student(null, "Nethmi", "Fernando", "nethmi.fernando@example.com"),
-                new Student(null, "Tharindu", "Silva", "tharindu.silva@example.com"),
-                new Student(null, "Kavindi", "Jayasinghe", "kavindi.jayasinghe@example.com"),
-                new Student(null, "Dinuka", "Bandara", "dinuka.bandara@example.com"));
+                new Student(null, "Kasun", "Perera", "kasunperera@gmail.com"),
+                new Student(null, "Nethmi", "Fernando", "nethmifernando@gmail.com"),
+                new Student(null, "Tharindu", "Silva", "tharindusilva@gmail.com"),
+                new Student(null, "Kavindi", "Jayasinghe", "kavindijayasinghe@gmail.com"),
+                new Student(null, "Dinuka", "Bandara", "dinukabandara@gmail.com"));
         long nextId = 1L;
         int sampleIndex = 0;
 
@@ -89,11 +89,11 @@ public class SampleDataLoader implements ApplicationRunner {
 
     private void loadLecturers() {
         List<Lecturer> samples = List.of(
-                new Lecturer(null, "Anushka", "Wijesinghe", "anushka.wijesinghe@example.com", "Computing"),
-                new Lecturer(null, "Malith", "Gunawardena", "malith.gunawardena@example.com", "Computing"),
-                new Lecturer(null, "Ishara", "Dissanayake", "ishara.dissanayake@example.com", "Engineering"),
-                new Lecturer(null, "Sahan", "Wickramasinghe", "sahan.wickramasinghe@example.com", "Computing"),
-                new Lecturer(null, "Piumi", "Rathnayake", "piumi.rathnayake@example.com", "Engineering"));
+                new Lecturer(null, "Anushka", "Wijesinghe", "anushkawijesinghe@gmail.com", "Computing"),
+                new Lecturer(null, "Malith", "Gunawardena", "malithgunawardena@gmail.com", "Computing"),
+                new Lecturer(null, "Ishara", "Dissanayake", "isharadissanayake@gmail.com", "Engineering"),
+                new Lecturer(null, "Sahan", "Wickramasinghe", "sahanwickramasinghe@gmail.com", "Computing"),
+                new Lecturer(null, "Piumi", "Rathnayake", "piumirathnayake@gmail.com", "Engineering"));
         long nextId = 1L;
         int sampleIndex = 0;
 
