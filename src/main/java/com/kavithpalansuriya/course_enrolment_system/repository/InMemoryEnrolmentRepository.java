@@ -10,10 +10,13 @@ import org.springframework.stereotype.Repository;
 
 import com.kavithpalansuriya.course_enrolment_system.model.Enrolment;
 
+// Spring creates this repository. A HashMap keeps enrolments in memory while the app runs
 @Repository
 public class InMemoryEnrolmentRepository implements EnrolmentRepository {
+    // The enrolment ID is the HashMap key
     private final Map<Long, Enrolment> enrolments = new HashMap<>();
 
+    // These methods save and find enrolments. They can also remove enrolments
     @Override
     public Enrolment saveEnrolment(Enrolment enrolment) {
         enrolments.put(enrolment.getEnrolmentId(), enrolment);
@@ -25,6 +28,7 @@ public class InMemoryEnrolmentRepository implements EnrolmentRepository {
         return new ArrayList<>(enrolments.values());
     }
 
+    // Optional clearly represents a missing enrolment
     @Override
     public Optional<Enrolment> findEnrolmentById(Long enrolmentId) {
         return Optional.ofNullable(enrolments.get(enrolmentId));

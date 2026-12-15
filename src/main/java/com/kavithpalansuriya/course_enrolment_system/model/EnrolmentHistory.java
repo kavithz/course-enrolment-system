@@ -2,13 +2,15 @@ package com.kavithpalansuriya.course_enrolment_system.model;
 
 import java.time.LocalDateTime;
 
-// Stores a snapshot of an enrolment event
+// Saves enrolment details so they remain available after the enrolment changes or is deleted
 public class EnrolmentHistory {
+    // The event can show when an enrolment was created or deleted
     public enum EventType {
         CREATED,
         DELETED
     }
 
+    // These fields store enrolment details and when the event happened
     private Long historyId;
     private Long enrolmentId;
     private Long studentId;
@@ -19,6 +21,7 @@ public class EnrolmentHistory {
     private Enrolment.Status enrolmentStatus;
     private LocalDateTime eventTimestamp;
 
+    // Save the details that are current when the event happens
     public EnrolmentHistory(
             Long historyId,
             Long enrolmentId,
@@ -40,6 +43,7 @@ public class EnrolmentHistory {
         this.eventTimestamp = eventTimestamp;
     }
 
+    // Getters and setters provide access to the saved details
     public Long getHistoryId() {
         return historyId;
     }

@@ -4,9 +4,9 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
-// Represents a lecturer and their contact and department details
+// Stores lecturer details. Private fields support encapsulation
 public class Lecturer {
-    // These fields identify the lecturer and show how to contact them
+    // Jakarta validation checks the ID and required text. It also checks the email format
     @NotNull
     private Long lecturerId;
     @NotBlank
@@ -19,7 +19,7 @@ public class Lecturer {
     @NotBlank
     private String department;
 
-    // Creates a lecturer using the supplied details
+    // Create a lecturer with the supplied details
     public Lecturer(Long lecturerId, String firstName, String lastName, String email, String department) {
         this.lecturerId = lecturerId;
         this.firstName = firstName;
@@ -28,7 +28,7 @@ public class Lecturer {
         this.department = department;
     }
 
-    //Getters and Setters
+    // Getters and setters provide access to the private fields
     public Long getLecturerId() {
         return lecturerId;
     }

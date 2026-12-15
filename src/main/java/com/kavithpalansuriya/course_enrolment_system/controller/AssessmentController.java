@@ -19,15 +19,18 @@ import com.kavithpalansuriya.course_enrolment_system.service.AssessmentService;
 
 import io.swagger.v3.oas.annotations.Operation;
 
+// Provides the assessment calculation endpoint and sends calculations to the service
 @RestController
 @RequestMapping("/assessments")
 public class AssessmentController {
     private final AssessmentService assessmentService;
 
+    // Spring supplies the service through the constructor
     public AssessmentController(AssessmentService assessmentService) {
         this.assessmentService = assessmentService;
     }
 
+    // Build an assessment from the request then calculate and return its weighted mark
     @Operation(summary = "Calculate a weighted assessment mark")
     @PostMapping("/calculate")
     public ResponseEntity<Map<String, Object>> calculateWeightedMark(
@@ -37,6 +40,7 @@ public class AssessmentController {
         try {
             weightedMark = assessmentService.calculateWeightedMark(assessment, request.achievedMark());
         } catch (IllegalArgumentException exception) {
+            // Return invalid marks as a request error
             throw new BadRequestException(exception.getMessage());
         }
 
@@ -45,6 +49,7 @@ public class AssessmentController {
                 "weightedMark", weightedMark));
     }
 
+    // Create the matching assessment type. Each type calculates its own weighted mark
     private Assessment createAssessment(AssessmentCalculationRequest request) {
         int maximumMarks = request.maximumMarks();
         double weightPercentage = request.weightPercentage();

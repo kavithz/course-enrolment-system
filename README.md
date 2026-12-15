@@ -12,8 +12,8 @@ A Spring Boot REST API for managing students, modules, lecturers and enrolments,
 
 ## 1. Prerequisites and Technologies (T1)
 
-- Java JDK 21.
-- A Java IDE that supports Maven and Java 21, or a terminal.
+- Java JDK 25.
+- A Java IDE that supports Maven and Java 25, or a terminal.
 - The Maven Wrapper is included and downloads Maven 3.10.1; a separate Maven installation is not required.
 - Spring Boot 4.2.0.
 - Spring Web MVC and Jakarta Bean Validation.

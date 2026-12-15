@@ -2,12 +2,12 @@ package com.kavithpalansuriya.course_enrolment_system.model;
 
 import java.time.LocalDate;
 
-// Represents a presentation assessment
+// Presentation extends Assessment. It adds a presentation date and duration
 public class Presentation extends Assessment {
     private LocalDate presentationDate;
     private int durationMinutes;
 
-    // Creates a presentation with its common and presentation-specific details
+    // Create a presentation with shared details and presentation details
     public Presentation(Long assessmentId, String title, int maximumMarks, double weightPercentage,
             LocalDate presentationDate, int durationMinutes) {
         super(assessmentId, title, maximumMarks, weightPercentage);
@@ -15,6 +15,7 @@ public class Presentation extends Assessment {
         this.durationMinutes = durationMinutes;
     }
 
+    // These methods give presentations their name and weighted mark calculation
     @Override
     public String getAssessmentType() {
         return "Presentation";
@@ -26,7 +27,7 @@ public class Presentation extends Assessment {
         return (achievedMark / getMaximumMarks()) * getWeightPercentage();
     }
 
-    //Getters and Setters
+    // Getters and setters provide access to presentation details
     public LocalDate getPresentationDate() {
         return presentationDate;
     }

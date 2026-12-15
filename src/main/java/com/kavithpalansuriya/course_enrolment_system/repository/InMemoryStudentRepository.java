@@ -10,10 +10,13 @@ import org.springframework.stereotype.Repository;
 
 import com.kavithpalansuriya.course_enrolment_system.model.Student;
 
+// Spring creates this repository. A HashMap keeps students in memory while the app runs
 @Repository
 public class InMemoryStudentRepository implements StudentRepository {
+    // The student ID is the HashMap key
     private final Map<Long, Student> students = new HashMap<>();
 
+    // These methods save and find students. They can also remove students
     @Override
     public Student saveStudent(Student student) {
         students.put(student.getStudentId(), student);
@@ -25,6 +28,7 @@ public class InMemoryStudentRepository implements StudentRepository {
         return new ArrayList<>(students.values());
     }
 
+    // Optional clearly represents a missing student
     @Override
     public Optional<Student> findStudentById(Long studentId) {
         return Optional.ofNullable(students.get(studentId));

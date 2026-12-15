@@ -13,14 +13,17 @@ import com.kavithpalansuriya.course_enrolment_system.exception.NotFoundException
 import com.kavithpalansuriya.course_enrolment_system.model.Lecturer;
 import com.kavithpalansuriya.course_enrolment_system.repository.LecturerRepository;
 
+// Applies lecturer business rules and delegates storage to the repository
 @Service
 public class LecturerService {
     private final LecturerRepository lecturerRepository;
 
+    // Constructor injection keeps persistence separate from lecturer business logic
     public LecturerService(LecturerRepository lecturerRepository) {
         this.lecturerRepository = lecturerRepository;
     }
 
+    // Check for duplicate IDs when creating a lecturer. Updates must use the same ID in the path and body
     public Lecturer saveLecturer(Lecturer lecturer) {
         return lecturerRepository.saveLecturer(lecturer);
     }
@@ -49,6 +52,7 @@ public class LecturerService {
         return lecturerRepository.getAllLecturers();
     }
 
+    // Java Streams find lecturers by name or department without case sensitivity
     public List<Lecturer> searchLecturersByName(String name) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Search name must not be blank.");
@@ -63,14 +67,17 @@ public class LecturerService {
                 .toList();
     }
 
+    // Java Streams count all lecturers
     public long getTotalLecturerCount() {
         return lecturerRepository.getAllLecturers().stream().count();
     }
 
+    // Optional shows when a lecturer may not be found
     public Optional<Lecturer> findLecturerById(Long lecturerId) {
         return lecturerRepository.findLecturerById(lecturerId);
     }
 
+    // Check that the lecturer exists before deleting it
     public void deleteLecturerById(Long lecturerId) {
         if (!lecturerExistsById(lecturerId)) {
             throw new NotFoundException("Lecturer with ID " + lecturerId + " was not found.");

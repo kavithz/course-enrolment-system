@@ -23,15 +23,18 @@ import com.kavithpalansuriya.course_enrolment_system.service.LecturerService;
 
 import io.swagger.v3.oas.annotations.Operation;
 
+// Provides lecturer web endpoints and sends work to LecturerService
 @RestController
 @RequestMapping("/lecturers")
 public class LecturerController {
     private final LecturerService lecturerService;
 
+    // Spring supplies the service through the constructor
     public LecturerController(LecturerService lecturerService) {
         this.lecturerService = lecturerService;
     }
 
+    // Check the request then create the lecturer and return it
     @Operation(summary = "Create a lecturer")
     @PostMapping
     public ResponseEntity<?> createLecturer(@Valid @RequestBody Lecturer lecturer) {
@@ -43,6 +46,7 @@ public class LecturerController {
         return ResponseEntity.status(HttpStatus.CREATED).body(savedLecturer);
     }
 
+    // These endpoints list and search lecturers or return one lecturer or a count
     @Operation(summary = "Get all lecturers")
     @GetMapping
     public ResponseEntity<List<Lecturer>> getAllLecturers() {
@@ -65,6 +69,7 @@ public class LecturerController {
         return ResponseEntity.ok(Map.of("totalLecturers", lecturerService.getTotalLecturerCount()));
     }
 
+    // Optional holds the lecturer when found and the endpoint reports an error if it is missing
     @Operation(summary = "Get a lecturer by ID")
     @GetMapping("/{id}")
     public ResponseEntity<?> getLecturerById(@PathVariable Long id) {
@@ -73,6 +78,7 @@ public class LecturerController {
         return ResponseEntity.ok(lecturer);
     }
 
+    // These endpoints update a lecturer or delete it
     @Operation(summary = "Update an existing lecturer")
     @PutMapping("/{id}")
     public ResponseEntity<?> updateLecturer(@PathVariable Long id, @Valid @RequestBody Lecturer lecturer) {

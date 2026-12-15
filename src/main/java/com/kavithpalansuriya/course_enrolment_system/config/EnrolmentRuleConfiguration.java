@@ -8,9 +8,11 @@ import com.kavithpalansuriya.course_enrolment_system.service.rule.FullModuleEnro
 import com.kavithpalansuriya.course_enrolment_system.service.rule.RejectWhenFullRule;
 import com.kavithpalansuriya.course_enrolment_system.service.rule.WaitingListWhenFullRule;
 
+// This Spring configuration chooses how to handle a full module
 @Configuration
 public class EnrolmentRuleConfiguration {
 
+    // Spring reads the setting and creates the matching rule for the application
     @Bean
     public FullModuleEnrolmentRule fullModuleEnrolmentRule(
             @Value("${enrolment.full-module-rule}") String fullModuleRule) {

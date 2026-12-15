@@ -10,9 +10,11 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
+// Spring advice catches application and request errors and returns consistent JSON responses
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+    // Convert invalid JSON bodies and path parameter formats into HTTP 400 responses
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<Map<String, Object>> handleHttpMessageNotReadable(
             HttpMessageNotReadableException exception) {
@@ -31,6 +33,7 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body);
     }
 
+    // Java Streams find the first field validation error for the response
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, Object>> handleValidationErrors(
             MethodArgumentNotValidException exception) {
@@ -50,6 +53,7 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body);
     }
 
+    // Map application exceptions to their matching HTTP status codes
     @ExceptionHandler(BadRequestException.class)
     public ResponseEntity<Map<String, Object>> handleBadRequest(BadRequestException exception) {
         return createErrorResponse(HttpStatus.BAD_REQUEST, exception);
@@ -65,6 +69,7 @@ public class GlobalExceptionHandler {
         return createErrorResponse(HttpStatus.CONFLICT, exception);
     }
 
+    // A violated internal state is reported as HTTP 500
     @ExceptionHandler(IllegalStateException.class)
     public ResponseEntity<Map<String, Object>> handleIllegalState(IllegalStateException exception) {
         return createErrorResponse(HttpStatus.INTERNAL_SERVER_ERROR, exception);

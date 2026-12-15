@@ -21,6 +21,7 @@ import com.kavithpalansuriya.course_enrolment_system.repository.ModuleRepository
 import com.kavithpalansuriya.course_enrolment_system.repository.StudentRepository;
 import com.kavithpalansuriya.course_enrolment_system.service.rule.FullModuleEnrolmentRule;
 
+// Holds enrolment rules and coordinates the repositories used by the application
 @Service
 public class EnrolmentService {
     private final EnrolmentRepository enrolmentRepository;
@@ -29,6 +30,7 @@ public class EnrolmentService {
     private final ModuleRepository moduleRepository;
     private final FullModuleEnrolmentRule fullModuleEnrolmentRule;
 
+    // Constructor injection supplies storage and the configured full-module strategy
     public EnrolmentService(
             EnrolmentRepository enrolmentRepository,
             EnrolmentHistoryRepository enrolmentHistoryRepository,
@@ -42,6 +44,7 @@ public class EnrolmentService {
         this.fullModuleEnrolmentRule = fullModuleEnrolmentRule;
     }
 
+    // Basic operations delegate directly to the repository
     public Enrolment saveEnrolment(Enrolment enrolment) {
         return enrolmentRepository.saveEnrolment(enrolment);
     }
@@ -50,6 +53,7 @@ public class EnrolmentService {
         return enrolmentRepository.getAllEnrolments();
     }
 
+    // Check that the student exists then use Java Streams to find their current enrolments
     public List<Enrolment> getEnrolmentsByStudentId(Long studentId) {
         if (studentId == null) {
             throw new BadRequestException("Student ID must not be null.");
@@ -65,6 +69,7 @@ public class EnrolmentService {
                 .toList();
     }
 
+    // Check that the student exists before returning their history
     public List<EnrolmentHistory> getEnrolmentHistoryByStudentId(Long studentId) {
         if (studentId == null) {
             throw new BadRequestException("Student ID must not be null.");
@@ -76,10 +81,12 @@ public class EnrolmentService {
         return enrolmentHistoryRepository.getHistoryByStudentId(studentId);
     }
 
+    // Optional shows when an enrolment may not be found
     public Optional<Enrolment> findEnrolmentById(Long enrolmentId) {
         return enrolmentRepository.findEnrolmentById(enrolmentId);
     }
 
+    // Record the deletion event before removing the enrolment from active storage
     public void deleteEnrolmentById(Long enrolmentId) {
         Enrolment existingEnrolment = enrolmentRepository.findEnrolmentById(enrolmentId)
                 .orElseThrow(() -> new NotFoundException(
@@ -92,6 +99,7 @@ public class EnrolmentService {
         return enrolmentRepository.enrolmentExistsById(enrolmentId);
     }
 
+    // Validate both IDs and load their records before applying the enrolment rules
     public Enrolment enrolStudent(Long studentId, Long moduleId) {
         if (studentId == null) {
             throw new BadRequestException("Student ID must not be null.");
@@ -106,6 +114,7 @@ public class EnrolmentService {
                 .orElseThrow(() -> new NotFoundException("Module with ID " + moduleId + " was not found."));
         List<Enrolment> existingEnrolments = enrolmentRepository.getAllEnrolments();
 
+        // Java Streams check for duplicates then count enrolled students to see if the module is full
         boolean alreadyEnrolled = existingEnrolments.stream()
                 .filter(Objects::nonNull)
                 .anyMatch(existing -> existing.getStudent() != null
@@ -128,6 +137,7 @@ public class EnrolmentService {
                 ? Enrolment.Status.ENROLLED
                 : fullModuleEnrolmentRule.getStatusWhenFull();
 
+        // Java Streams find the highest active and history IDs so deleted IDs are not reused
         long highestActiveId = existingEnrolments.stream()
                 .filter(Objects::nonNull)
                 .map(Enrolment::getEnrolmentId)
@@ -154,7 +164,9 @@ public class EnrolmentService {
         return savedEnrolment;
     }
 
+    // Save a copy of the enrolment details with the event
     private void recordHistory(Enrolment enrolment, EnrolmentHistory.EventType eventType) {
+        // Java Streams find the highest history ID before the next record is saved
         long highestHistoryId = enrolmentHistoryRepository.getAllHistory().stream()
                 .filter(Objects::nonNull)
                 .map(EnrolmentHistory::getHistoryId)

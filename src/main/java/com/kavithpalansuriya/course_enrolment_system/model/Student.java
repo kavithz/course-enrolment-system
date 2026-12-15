@@ -4,9 +4,9 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
-// Represents a student and their basic contact details
+// Stores student details. Private fields support encapsulation
 public class Student {
-    // These fields identify the student and provide ways to contact them
+    // Jakarta validation checks the ID and required text. It also checks the email format
     @NotNull
     private Long studentId;
     @NotBlank
@@ -17,7 +17,7 @@ public class Student {
     @Email
     private String email;
 
-    // Creates a student using the supplied details
+    // Create a student with the supplied details
     public Student(Long studentId, String firstName, String lastName, String email) {
         this.studentId = studentId;
         this.firstName = firstName;
@@ -25,7 +25,7 @@ public class Student {
         this.email = email;
     }
 
-    //Getters and Setters
+    // Getters and setters provide access to the private fields
     public Long getStudentId() {
         return studentId;
     }

@@ -12,9 +12,10 @@ import org.springframework.stereotype.Repository;
 
 import com.kavithpalansuriya.course_enrolment_system.model.EnrolmentHistory;
 
+// Spring creates this repository. A HashMap keeps history in memory while the app runs
 @Repository
 public class InMemoryEnrolmentHistoryRepository implements EnrolmentHistoryRepository {
-    // Stores history records by their history ID
+    // The history ID is the HashMap key
     private final Map<Long, EnrolmentHistory> historyRecords = new HashMap<>();
 
     @Override
@@ -23,6 +24,7 @@ public class InMemoryEnrolmentHistoryRepository implements EnrolmentHistoryRepos
         return history;
     }
 
+    // Java Streams find one student's records and sort them by time
     @Override
     public List<EnrolmentHistory> getHistoryByStudentId(Long studentId) {
         return historyRecords.values().stream()

@@ -10,10 +10,13 @@ import org.springframework.stereotype.Repository;
 
 import com.kavithpalansuriya.course_enrolment_system.model.Module;
 
+// Spring creates this repository. A HashMap keeps modules in memory while the app runs
 @Repository
 public class InMemoryModuleRepository implements ModuleRepository {
+    // The module ID is the HashMap key
     private final Map<Long, Module> modules = new HashMap<>();
 
+    // These methods save and find modules. They can also remove modules
     @Override
     public Module saveModule(Module module) {
         modules.put(module.getModuleId(), module);
@@ -25,6 +28,7 @@ public class InMemoryModuleRepository implements ModuleRepository {
         return new ArrayList<>(modules.values());
     }
 
+    // Optional clearly represents a missing module
     @Override
     public Optional<Module> findModuleById(Long moduleId) {
         return Optional.ofNullable(modules.get(moduleId));

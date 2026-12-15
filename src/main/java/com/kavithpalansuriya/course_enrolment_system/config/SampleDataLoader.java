@@ -16,8 +16,10 @@ import com.kavithpalansuriya.course_enrolment_system.service.LecturerService;
 import com.kavithpalansuriya.course_enrolment_system.service.ModuleService;
 import com.kavithpalansuriya.course_enrolment_system.service.StudentService;
 
+// Spring runs this component after startup to ensure the in-memory system has sample records
 @Component
 public class SampleDataLoader implements ApplicationRunner {
+    // Keep at least this many records in each sample-data category
     private static final int MINIMUM_SAMPLE_COUNT = 5;
 
     private final StudentService studentService;
@@ -25,6 +27,7 @@ public class SampleDataLoader implements ApplicationRunner {
     private final LecturerService lecturerService;
     private final EnrolmentService enrolmentService;
 
+    // Spring injects the services used to check and add sample data
     public SampleDataLoader(
             StudentService studentService,
             ModuleService moduleService,
@@ -36,6 +39,7 @@ public class SampleDataLoader implements ApplicationRunner {
         this.enrolmentService = enrolmentService;
     }
 
+    // Add students and modules before enrolments so the records can be linked
     @Override
     public void run(ApplicationArguments args) {
         loadStudents();
@@ -44,6 +48,7 @@ public class SampleDataLoader implements ApplicationRunner {
         loadEnrolments();
     }
 
+    // Add students until there are enough. Skip IDs already in use
     private void loadStudents() {
         List<Student> samples = List.of(
                 new Student(null, "Kasun", "Perera", "kasunperera@gmail.com"),
@@ -65,6 +70,7 @@ public class SampleDataLoader implements ApplicationRunner {
         }
     }
 
+    // Add modules until there are enough. Skip IDs already in use
     private void loadModules() {
         List<Module> samples = List.of(
                 new Module(null, "5COSC019C", "Object Oriented Programming", 100, 20),
@@ -87,6 +93,7 @@ public class SampleDataLoader implements ApplicationRunner {
         }
     }
 
+    // Add lecturers until there are enough. Skip IDs already in use
     private void loadLecturers() {
         List<Lecturer> samples = List.of(
                 new Lecturer(null, "Anushka", "Wijesinghe", "anushkawijesinghe@gmail.com", "Computing"),
@@ -109,6 +116,7 @@ public class SampleDataLoader implements ApplicationRunner {
         }
     }
 
+    // Java Streams check each student and module pair for an existing enrolment
     private void loadEnrolments() {
         List<Student> students = studentService.getAllStudents();
         List<Module> modules = moduleService.getAllModules();

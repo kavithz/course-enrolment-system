@@ -2,22 +2,22 @@ package com.kavithpalansuriya.course_enrolment_system.model;
 
 import java.time.LocalDate;
 
-// Connects a student to a module and records the enrolment details
+// Links a student to a module and stores the enrolment details
 public class Enrolment {
-    // These references connect this enrolment to the existing student and module
+    // Private fields keep data inside the class. Getters and setters provide access
     private Long enrolmentId;
     private Student student;
     private Module module;
     private LocalDate enrolmentDate;
     private Status status;
 
-    // Shows whether the student has a place or is waiting for one
+    // The status can be enrolled or waiting
     public enum Status {
         ENROLLED,
         WAITING
     }
 
-    // Creates an enrolment using the supplied details
+    // Create an enrolment with the supplied details
     public Enrolment(Long enrolmentId, Student student, Module module, LocalDate enrolmentDate, Status status) {
         this.enrolmentId = enrolmentId;
         this.student = student;
@@ -26,7 +26,7 @@ public class Enrolment {
         this.status = status;
     }
 
-    //Getters and Setters
+    // Getters and setters provide access to the enrolment fields
     public Long getEnrolmentId() {
         return enrolmentId;
     }

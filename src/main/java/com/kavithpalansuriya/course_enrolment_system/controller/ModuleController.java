@@ -23,15 +23,18 @@ import com.kavithpalansuriya.course_enrolment_system.service.ModuleService;
 
 import io.swagger.v3.oas.annotations.Operation;
 
+// Provides module web endpoints and sends work to ModuleService
 @RestController
 @RequestMapping("/modules")
 public class ModuleController {
     private final ModuleService moduleService;
 
+    // Spring supplies the service through the constructor
     public ModuleController(ModuleService moduleService) {
         this.moduleService = moduleService;
     }
 
+    // Check the request then create the module and return it
     @Operation(summary = "Create a module")
     @PostMapping
     public ResponseEntity<?> createModule(@Valid @RequestBody Module module) {
@@ -43,6 +46,7 @@ public class ModuleController {
         return ResponseEntity.status(HttpStatus.CREATED).body(savedModule);
     }
 
+    // These endpoints list and search modules or return one module or a count
     @Operation(summary = "Get all modules")
     @GetMapping
     public ResponseEntity<List<Module>> getAllModules() {
@@ -65,6 +69,7 @@ public class ModuleController {
         return ResponseEntity.ok(Map.of("totalModules", moduleService.getTotalModuleCount()));
     }
 
+    // Optional holds the module when found and the endpoint reports an error if it is missing
     @Operation(summary = "Get a module by ID")
     @GetMapping("/{id}")
     public ResponseEntity<?> getModuleById(@PathVariable Long id) {
@@ -73,6 +78,7 @@ public class ModuleController {
         return ResponseEntity.ok(module);
     }
 
+    // These endpoints update a module or delete it
     @Operation(summary = "Update an existing module")
     @PutMapping("/{id}")
     public ResponseEntity<?> updateModule(@PathVariable Long id, @Valid @RequestBody Module module) {

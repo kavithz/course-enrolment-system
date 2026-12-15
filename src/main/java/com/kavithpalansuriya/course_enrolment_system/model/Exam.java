@@ -2,12 +2,12 @@ package com.kavithpalansuriya.course_enrolment_system.model;
 
 import java.time.LocalDate;
 
-// Represents an exam assessment
+// Exam extends Assessment. It adds an exam date and duration
 public class Exam extends Assessment {
     private LocalDate examDate;
     private int durationMinutes;
 
-    // Creates an exam with its common and exam-specific details
+    // Create an exam with shared details and exam details
     public Exam(Long assessmentId, String title, int maximumMarks, double weightPercentage,
             LocalDate examDate, int durationMinutes) {
         super(assessmentId, title, maximumMarks, weightPercentage);
@@ -15,6 +15,7 @@ public class Exam extends Assessment {
         this.durationMinutes = durationMinutes;
     }
 
+    // These methods give exams their name and weighted mark calculation
     @Override
     public String getAssessmentType() {
         return "Exam";
@@ -26,7 +27,7 @@ public class Exam extends Assessment {
         return (achievedMark / getMaximumMarks()) * getWeightPercentage();
     }
 
-    //Getters and Setters
+    // Getters and setters provide access to exam details
     public LocalDate getExamDate() {
         return examDate;
     }

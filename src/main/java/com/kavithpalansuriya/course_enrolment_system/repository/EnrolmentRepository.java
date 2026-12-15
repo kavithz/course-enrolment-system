@@ -5,20 +5,17 @@ import java.util.Optional;
 
 import com.kavithpalansuriya.course_enrolment_system.model.Enrolment;
 
+// Defines how the service saves and reads enrolments
 public interface EnrolmentRepository {
 
-    // Save an enrolment and return the saved enrolment
     Enrolment saveEnrolment(Enrolment enrolment);
 
-    // Return all enrolments
     List<Enrolment> getAllEnrolments();
 
-    // Return the enrolment if one with this ID is found
+    // Optional shows when an enrolment may not be found
     Optional<Enrolment> findEnrolmentById(Long enrolmentId);
 
-    // Delete the enrolment with this ID
     void deleteEnrolmentById(Long enrolmentId);
 
-    // Check whether an enrolment with this ID exists
     boolean enrolmentExistsById(Long enrolmentId);
 }

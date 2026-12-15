@@ -1,7 +1,8 @@
 package com.kavithpalansuriya.course_enrolment_system.model;
 
-// Stores information shared by different kinds of assessments
+// The abstract parent holds details shared by all assessment types
 public abstract class Assessment {
+    // Private fields keep data inside the class. Getters and setters provide access
     private Long assessmentId;
     private String title;
     private int maximumMarks;
@@ -15,12 +16,12 @@ public abstract class Assessment {
         this.weightPercentage = weightPercentage;
     }
 
-    // Each assessment type supplies its own type name
+    // Each subtype provides its own calculation. This is polymorphism
     public abstract String getAssessmentType();
 
     public abstract double calculateWeightedMark(double achievedMark);
 
-    // Checks assessment settings and the student's mark before calculating
+    // Check the assessment settings and mark before calculating
     protected final void validateWeightedMarkInputs(double achievedMark) {
         int maximumMarks = getMaximumMarks();
         double weightPercentage = getWeightPercentage();
@@ -36,7 +37,7 @@ public abstract class Assessment {
         }
     }
 
-    //Getters and Setters
+    // Getters and setters provide access to the private fields
     public Long getAssessmentId() {
         return assessmentId;
     }

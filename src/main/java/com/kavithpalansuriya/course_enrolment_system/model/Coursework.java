@@ -2,12 +2,12 @@ package com.kavithpalansuriya.course_enrolment_system.model;
 
 import java.time.LocalDate;
 
-// Represents a coursework assessment
+// Coursework extends Assessment. It adds a due date and submission format
 public class Coursework extends Assessment {
     private LocalDate dueDate;
     private String submissionFormat;
 
-    // Creates coursework with its common and coursework-specific details
+    // Create coursework with shared details and coursework details
     public Coursework(Long assessmentId, String title, int maximumMarks, double weightPercentage,
             LocalDate dueDate, String submissionFormat) {
         super(assessmentId, title, maximumMarks, weightPercentage);
@@ -15,6 +15,7 @@ public class Coursework extends Assessment {
         this.submissionFormat = submissionFormat;
     }
 
+    // These methods give coursework its name and weighted mark calculation
     @Override
     public String getAssessmentType() {
         return "Coursework";
@@ -26,7 +27,7 @@ public class Coursework extends Assessment {
         return (achievedMark / getMaximumMarks()) * getWeightPercentage();
     }
 
-    //Getters and Setters
+    // Getters and setters provide access to coursework details
     public LocalDate getDueDate() {
         return dueDate;
     }

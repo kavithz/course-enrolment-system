@@ -24,17 +24,20 @@ import com.kavithpalansuriya.course_enrolment_system.service.StudentService;
 
 import io.swagger.v3.oas.annotations.Operation;
 
+// Provides student web endpoints and student enrolment queries
 @RestController
 @RequestMapping("/students")
 public class StudentController {
     private final StudentService studentService;
     private final EnrolmentService enrolmentService;
 
+    // Spring supplies both services through the constructor
     public StudentController(StudentService studentService, EnrolmentService enrolmentService) {
         this.studentService = studentService;
         this.enrolmentService = enrolmentService;
     }
 
+    // Check the request then create the student and return it
     @Operation(summary = "Create a student")
     @PostMapping
     public ResponseEntity<?> createStudent(@Valid @RequestBody Student student) {
@@ -46,6 +49,7 @@ public class StudentController {
         return ResponseEntity.status(HttpStatus.CREATED).body(savedStudent);
     }
 
+    // These endpoints list and search students or return one student or a count
     @Operation(summary = "Get all students")
     @GetMapping
     public ResponseEntity<List<Student>> getAllStudents() {
@@ -68,6 +72,7 @@ public class StudentController {
         return ResponseEntity.ok(Map.of("totalStudents", studentService.getTotalStudentCount()));
     }
 
+    // Optional holds the student when found and the endpoint reports an error if it is missing
     @Operation(summary = "Get a student by ID")
     @GetMapping("/{id}")
     public ResponseEntity<?> getStudentById(@PathVariable Long id) {
@@ -76,6 +81,7 @@ public class StudentController {
         return ResponseEntity.ok(student);
     }
 
+    // These endpoints return the student's enrolments or enrolment history
     @Operation(summary = "Get enrolments for a student")
     @GetMapping("/{studentId}/enrolments")
     public ResponseEntity<?> getEnrolmentsByStudentId(@PathVariable Long studentId) {
@@ -96,6 +102,7 @@ public class StudentController {
         return ResponseEntity.ok(enrolmentService.getEnrolmentHistoryByStudentId(studentId));
     }
 
+    // These endpoints update a student or delete it
     @Operation(summary = "Update an existing student")
     @PutMapping("/{id}")
     public ResponseEntity<?> updateStudent(@PathVariable Long id, @Valid @RequestBody Student student) {

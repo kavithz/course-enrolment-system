@@ -4,9 +4,9 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
 
-// Represents a course module and its basic details
+// Stores module details. Private fields support encapsulation
 public class Module {
-    // These fields describe the module and its enrolment limits and credits
+    // Jakarta validation checks required text and prevents negative capacity or credits
     @NotNull
     private Long moduleId;
     @NotBlank
@@ -18,7 +18,7 @@ public class Module {
     @PositiveOrZero
     private int credits;
 
-    // Creates a module using the supplied details
+    // Create a module with the supplied details
     public Module(Long moduleId, String moduleCode, String moduleName, int capacity, int credits) {
         this.moduleId = moduleId;
         this.moduleCode = moduleCode;
@@ -27,7 +27,7 @@ public class Module {
         this.credits = credits;
     }
 
-    //Getters and Setters
+    // Getters and setters provide access to the private fields
     public Long getModuleId() {
         return moduleId;
     }
