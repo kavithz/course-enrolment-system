@@ -186,4 +186,4 @@ At startup, `SampleDataLoader` ensures there are at least five students, five mo
 
 The in-memory repositories store students, modules, lecturers, enrolments and enrolment history in Java `HashMap` instances. Data is not persisted to a database or file. All records are cleared when the application restarts, after which the sample data loader runs again.
 
-For version-control history and dated development notes, see `DEVLOG.md` and the repository history (T12).
+For version-control history and dated development notes, see [DEVLOG.md](DEVLOG.md) and the repository history (T12). The AI-use declaration is in [AI_USAGE.md](AI_USAGE.md).
